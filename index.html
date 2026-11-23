@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Entreno Híbrido — Registro Móvil</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+    <style>
+:root {
+  --bg: #0b1120;
+  --surface: #151e32;
+  --surface-2: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 82px;
+}
+
+/* Cabecera */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11, 17, 32, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+}
+
+.top-bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-bloque {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.app-title {
+  margin: 2px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-icon {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nutrition-bar {
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.nutrition-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 170px;
+}
+
+.nutri-kcal {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.nutri-macros {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nutri-select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  width: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+
+/* Cronómetro */
+.timer-drawer {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.timer-display {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.timer-presets, .timer-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Contenido */
+.main-content {
+  padding: 12px 12px 24px;
+  flex: 1;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.card, .selector-card, .biometrics-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.selector-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 500px) {
+  .selector-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.selector-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.selector-row label, .field-group label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+select, input, textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 10px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+
+.biometrics-card summary {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.biometrics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.field-group {
+  min-width: 0;
+}
+
+.field-group.full-width {
+  margin-top: 10px;
+}
+
+/* Tarjeta de Ejercicio */
+.exercise-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.exercise-card.completed {
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.ex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ex-header > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.ex-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.ex-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.tag-prev {
+  color: #fde68a;
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.tag-ton {
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.btn-visual {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ex-note-biomec {
+  margin: 8px 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: rgba(15, 23, 42, 0.65);
+  padding: 6px 9px;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* Tabla de series */
+.sets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.set-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) 40px;
+  gap: 6px;
+  align-items: center;
+}
+
+.set-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.set-input-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.set-input-wrap input {
+  text-align: center;
+  padding: 9px 22px 9px 4px;
+  font-weight: 600;
+}
+
+.set-unit {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.btn-set-done {
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-set-done.active {
+  background: var(--success);
+  color: #052e16;
+  border-color: var(--success);
+  font-weight: 800;
+}
+
+.ex-footer {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Botones */
+.btn-primary, .btn-secondary, .btn-ghost, .btn-danger, .btn-chip {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.btn-chip {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.btn-sm {
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
+.btn-block {
+  width: 100%;
+  display: block;
+}
+
+.file-label {
+  display: block;
+  cursor: pointer;
+}
+
+/* Sesión libre */
+.quick-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.form-libre .btn-primary {
+  margin-top: 12px;
+}
+
+.libre-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.libre-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.libre-item-title {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.libre-item-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.btn-del-libre {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+/* Exportar y stats */
+.section-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.card-subtitle {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.muted-text {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.stat-val {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.stat-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.export-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12px;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+/* Navegación inferior */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 600px;
+  background: rgba(15, 23, 42, 0.98);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+  z-index: 30;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  color: var(--accent);
+}
+
+.nav-icon {
+  font-size: 19px;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.8);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 600px;
+  max-height: 88dvh;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.btn-close {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.visual-stage {
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 190px;
+}
+
+.visual-stage svg, .visual-stage img, .visual-stage video {
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 8px;
+}
+
+.modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.modal-cues h4 {
+  margin: 8px 0 6px;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.modal-cues ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: #e2e8f0;
+}
+
+.modal-cues li {
+  margin-bottom: 4px;
+}
+
+.modal-custom-media {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: var(--text);
+  border: 1px solid var(--accent);
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 60;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.hidden {
+  display: none !important;
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabecera fija -->
+    <header class="top-bar">
+      <div class="top-bar-row">
+        <div>
+          <span class="badge-bloque" id="badgeBloque">Bloque 0 · Semana 2</span>
+          <h1 class="app-title">Entreno Híbrido</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-icon hidden" id="btnInstallApp" title="Instalar aplicación">📲 Instalar</button>
+          <button type="button" class="btn-icon" id="btnTimerToggle" title="Cronómetro de descanso">⏱ <span id="timerHeaderText">Descanso</span></button>
+        </div>
+      </div>
+
+      <!-- Barra de pauta nutricional del día (PESO_DIETA) -->
+      <div class="nutrition-bar" id="nutritionBar">
+        <div class="nutrition-info">
+          <span class="nutri-kcal" id="nutriKcal">2.200 kcal</span>
+          <span class="nutri-macros" id="nutriMacros">P: 155-165g · G: 65-70g · C: medio</span>
+        </div>
+        <select id="nutriDayType" class="nutri-select" aria-label="Tipo de carga nutricional">
+          <option value="media">Carga Media (2.200)</option>
+          <option value="doble">Doble Carga (2.350)</option>
+          <option value="descanso">Descanso (2.050)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Panel Cronómetro flotante -->
+    <section class="timer-drawer hidden" id="timerDrawer">
+      <div class="timer-display" id="timerDisplay">01:30</div>
+      <div class="timer-presets">
+        <button type="button" class="btn-chip" data-sec="60">60s</button>
+        <button type="button" class="btn-chip" data-sec="90">90s</button>
+        <button type="button" class="btn-chip" data-sec="120">120s</button>
+        <button type="button" class="btn-chip" data-sec="180">3m</button>
+      </div>
+      <div class="timer-controls">
+        <button type="button" class="btn-primary btn-sm" id="btnTimerStart">Iniciar</button>
+        <button type="button" class="btn-secondary btn-sm" id="btnTimerReset">Reiniciar</button>
+        <button type="button" class="btn-ghost btn-sm" id="btnTimerClose">Cerrar</button>
+      </div>
+    </section>
+
+    <!-- Contenido principal según pestaña -->
+    <main class="main-content">
+      <!-- VISTA 1: ENTRENO PROGRAMADO -->
+      <section id="view-entreno" class="view active">
+        <div class="selector-card">
+          <div class="selector-row">
+            <label for="selectSemana">Semana</label>
+            <select id="selectSemana"></select>
+          </div>
+          <div class="selector-row">
+            <label for="selectDia">Día / Sesión</label>
+            <select id="selectDia"></select>
+          </div>
+        </div>
+
+        <!-- Biométrica matutina rápida -->
+        <details class="biometrics-card">
+          <summary>Biometría matutina (Amazfit / Sueño)</summary>
+          <div class="biometrics-grid">
+            <div class="field-group">
+              <label for="inputFcReposo">FC Reposo (ppm)</label>
+              <input type="number" id="inputFcReposo" inputmode="numeric" placeholder="ej. 58" />
+            </div>
+            <div class="field-group">
+              <label for="inputSuenoFatiga">Sueño / Energía (1-10)</label>
+              <input type="number" id="inputSuenoFatiga" inputmode="numeric" min="1" max="10" placeholder="ej. 8" />
+            </div>
+          </div>
+        </details>
+
+        <!-- Lista de ejercicios o cardio del día -->
+        <div id="sessionContainer" class="session-container"></div>
+
+        <!-- Cardio post-pesas / Notas de sesión -->
+        <div class="card post-cardio-card" id="postCardioCard">
+          <h3 class="card-subtitle">Cardio post-pesas / Notas del día</h3>
+          <div class="biometrics-grid">
+            <div class="field-group">
+              <label for="postCardioTipo">Modalidad</label>
+              <select id="postCardioTipo">
+                <option value="">Ninguno</option>
+                <option value="Bicicleta estática">Bicicleta estática (Z2)</option>
+                <option value="Remo ergómetro">Remo ergómetro (Z2)</option>
+                <option value="Elíptica">Elíptica (Z2)</option>
+                <option value="Cinta inclinada">Cinta inclinada (5,5 km/h)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="postCardioMin">Minutos</label>
+              <input type="number" id="postCardioMin" inputmode="numeric" placeholder="15-20" />
+            </div>
+            <div class="field-group">
+              <label for="postCardioFc">FC Media (ppm)</label>
+              <input type="number" id="postCardioFc" inputmode="numeric" placeholder="115-130" />
+            </div>
+            <div class="field-group">
+              <label for="postCardioKcal">Kcal reloj</label>
+              <input type="number" id="postCardioKcal" inputmode="numeric" placeholder="ej. 220" />
+            </div>
+          </div>
+          <div class="field-group full-width">
+            <label for="postCardioNotas">Observaciones (rodilla, hombro, sensaciones)</label>
+            <input type="text" id="postCardioNotas" placeholder="Sin molestias, buen ritmo..." />
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: SESIÓN LIBRE / SIN FORMATO -->
+      <section id="view-libre" class="view">
+        <div class="card">
+          <h2 class="section-title">Registrar Sesión Libre ("Sin formato")</h2>
+          <p class="muted-text">Para pádel, artes marciales, fútbol, natación extra o cualquier actividad fuera de la rutina de pesas.</p>
+
+          <form id="formLibre" class="form-libre">
+            <div class="quick-tags" id="quickLibreTags">
+              <button type="button" class="btn-chip" data-act="Clase de Pádel">🎾 Clase Pádel</button>
+              <button type="button" class="btn-chip" data-act="Partido de Pádel">🎾 Partido Pádel</button>
+              <button type="button" class="btn-chip" data-act="Artes Marciales (Jiu-Jitsu)">🥋 Artes Marciales</button>
+              <button type="button" class="btn-chip" data-act="Partido de Fútbol">⚽ Fútbol</button>
+              <button type="button" class="btn-chip" data-act="Natación libre (20m)">🏊 Natación</button>
+              <button type="button" class="btn-chip" data-act="Remo ergómetro">🚣 Remo</button>
+              <button type="button" class="btn-chip" data-act="Bicicleta estática">🚴 Bici</button>
+            </div>
+
+            <div class="biometrics-grid">
+              <div class="field-group">
+                <label for="libreFecha">Fecha</label>
+                <input type="date" id="libreFecha" required />
+              </div>
+              <div class="field-group">
+                <label for="libreActividad">Actividad</label>
+                <input type="text" id="libreActividad" placeholder="Ej. Partido de pádel" required />
+              </div>
+              <div class="field-group">
+                <label for="libreDuracion">Duración (min)</label>
+                <input type="number" id="libreDuracion" inputmode="numeric" placeholder="60" required />
+              </div>
+              <div class="field-group">
+                <label for="libreDistancia">Distancia (m / km)</label>
+                <input type="text" id="libreDistancia" placeholder="ej. 440m o 5km" />
+              </div>
+              <div class="field-group">
+                <label for="libreFc">FC Media (ppm)</label>
+                <input type="number" id="libreFc" inputmode="numeric" placeholder="ej. 125" />
+              </div>
+              <div class="field-group">
+                <label for="libreKcal">Kcal (Amazfit)</label>
+                <input type="number" id="libreKcal" inputmode="numeric" placeholder="ej. 520" />
+              </div>
+              <div class="field-group">
+                <label for="libreRpe">Esfuerzo / RPE (1-10)</label>
+                <input type="number" id="libreRpe" inputmode="numeric" min="1" max="10" placeholder="ej. 6" />
+              </div>
+              <div class="field-group">
+                <label for="libreFcReposo">FC Reposo Mañana</label>
+                <input type="number" id="libreFcReposo" inputmode="numeric" placeholder="opcional" />
+              </div>
+            </div>
+
+            <div class="field-group full-width">
+              <label for="libreNotas">Notas (rodilla en braza, hombro, SWOLF, paladas/min...)</label>
+              <textarea id="libreNotas" rows="2" placeholder="Sensaciones, molestias o detalles técnicos..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Guardar Sesión Libre</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 class="card-subtitle">Sesiones libres registradas (<span id="libreCount">0</span>)</h3>
+          <div id="libreList" class="libre-list"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 3: RESUMEN Y EXPORTACIÓN -->
+      <section id="view-exportar" class="view">
+        <div class="card">
+          <h2 class="section-title">Resumen y Exportación</h2>
+          <p class="muted-text">Exporta tu semana al acabar para actualizar tu perfil híbrido, Excel de cargas y pauta nutricional.</p>
+
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-box">
+              <span class="stat-val" id="statTonelaje">0 kg</span>
+              <span class="stat-lbl">Tonelaje semana</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="statSesiones">0</span>
+              <span class="stat-lbl">Sesiones pesas</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="statLibres">0</span>
+              <span class="stat-lbl">Cardio / Libres</span>
+            </div>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" class="btn-primary btn-block" id="btnExportXlsx">📊 Exportar Excel (.xlsx)</button>
+            <button type="button" class="btn-secondary btn-block" id="btnExportCsv">📄 Exportar CSV (Excel ES)</button>
+            <button type="button" class="btn-secondary btn-block" id="btnCopyResumen">📋 Copiar Resumen para Chat</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-subtitle">Gestión de Plan y Copias de Seguridad</h3>
+          <div class="export-actions">
+            <button type="button" class="btn-ghost btn-block" id="btnExportJson">💾 Descargar Backup (.json)</button>
+            <label class="btn-ghost btn-block file-label">
+              📥 Importar Plan / Mesociclo (.json)
+              <input type="file" id="inputImportJson" accept=".json" hidden />
+            </label>
+            <button type="button" class="btn-danger btn-block" id="btnClearWeek">🗑 Reiniciar datos de la semana actual</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-subtitle">Vista previa de registros de la semana</h3>
+          <pre id="previewTexto" class="preview-box"></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barra de navegación inferior -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-view="entreno">
+        <span class="nav-icon">🏋️</span>
+        <span>Entreno</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="libre">
+        <span class="nav-icon">🎾</span>
+        <span>Sesión Libre</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="exportar">
+        <span class="nav-icon">📊</span>
+        <span>Exportar</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Guía Visual del Ejercicio -->
+  <div class="modal-backdrop hidden" id="exerciseModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modalTitle">Ejercicio</h2>
+        <button type="button" class="btn-close" id="btnCloseModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="visual-stage" id="modalVisual"></div>
+        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-cues">
+          <h4>Claves técnicas y prevención (Rodilla / Hombro)</h4>
+          <ul id="modalCuesList"></ul>
+        </div>
+        <div class="modal-custom-media">
+          <label class="btn-secondary btn-sm file-label">
+            📎 Adjuntar GIF / Vídeo / Foto local propio
+            <input type="file" id="inputCustomMedia" accept="image/*,video/*" hidden />
+          </label>
+          <button type="button" class="btn-ghost btn-sm hidden" id="btnRemoveCustomMedia">Quitar archivo propio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de confirmación -->
+  <div class="toast hidden" id="toast"></div>
+
+<script>
+window.PLAN_ENTRENO = {
+  bloqueNombre: "Bloque 0 · Adaptación",
+  nutricion: {
+    media: {
+      label: "Carga Media (2.200 kcal)",
+      kcal: "2.200 kcal",
+      macros: "P: 155–165 g · G: 65–70 g · C: ~220 g"
+    },
+    doble: {
+      label: "Doble Carga (2.350 kcal)",
+      kcal: "2.350 kcal",
+      macros: "P: 155–165 g · G: 65–70 g · C: ~260 g"
+    },
+    descanso: {
+      label: "Descanso (2.050 kcal)",
+      kcal: "2.050 kcal",
+      macros: "P: 155–165 g · G: 65–70 g · C: ~185 g"
+    }
+  },
+  semanas: [
+    {
+      id: "S2",
+      nombre: "Semana 2 (23–29 Nov)",
+      dias: [
+        {
+          id: "lunes_torso_a",
+          nombre: "Lunes — Torso A (Empuje / Tirón)",
+          tipoNutri: "media",
+          cardioSugerido: "15–20 min Bicicleta estática Z2 (115–130 ppm)",
+          ejercicios: [
+            {
+              id: "press_pecho_conv",
+              nombre: "Press pecho máquina convergente (agarre neutro)",
+              series: 4,
+              repsObj: "10-12",
+              rirObj: "2-3",
+              descanso: 90,
+              prev: "S1: 70kg x 12, 10, 10 (2.240 kg)",
+              nota: "Codos a ~45° del torso, sin encoger hombros."
+            },
+            {
+              id: "remo_pecho_apoyado",
+              nombre: "Remo en máquina pecho apoyado (agarre neutro)",
+              series: 4,
+              repsObj: "10-12",
+              rirObj: "2-3",
+              descanso: 90,
+              prev: "S1: 80x12, 90x10, 90x10 (2.760 kg)",
+              nota: "Retrae escápulas al tirar; pecho pegado al apoyo."
+            },
+            {
+              id: "press_inclinado_manc",
+              nombre: "Press inclinado mancuernas (30°, agarre neutro)",
+              series: 3,
+              repsObj: "10-12",
+              rirObj: "2-3",
+              descanso: 90,
+              prev: "S1: 40x10, 44x10, 48x10 (peso comb.)",
+              nota: "Banco a 30°; plano escapular para proteger hombro izq."
+            },
+            {
+              id: "jalon_neutro",
+              nombre: "Jalón al pecho agarre neutro estrecho (triángulo)",
+              series: 3,
+              repsObj: "10-12",
+              rirObj: "2-3",
+              descanso: 90,
+              prev: "S1: 50x10, 60x10, 60x10 (1.700 kg)",
+              nota: "Lleva el triángulo hacia la parte alta del pecho sin balanceo."
+            },
+            {
+              id: "face_pull",
+              nombre: "Face pull en polea alta con cuerda",
+              series: 3,
+              repsObj: "15",
+              rirObj: "3",
+              descanso: 60,
+              prev: "S1: 15x15, 20x15, 25x15 (900 kg)",
+              nota: "Tira hacia la frente separando las manos (rotación externa)."
+            },
+            {
+              id: "elev_laterales_polea",
+              nombre: "Elevaciones laterales en polea baja",
+              series: 2,
+              repsObj: "12-15",
+              rirObj: "2-3",
+              descanso: 60,
+              prev: "S1: 5kg x 3x12 (180 kg)",
+              nota: "Brazo ligeramente adelantado (30°), sin rotación interna."
+            }
+          ]
+        },
+        {
+          id: "miercoles_pierna_brazos",
+          nombre: "Miércoles — Pierna (Cad. Abierta) + Brazos",
+          tipoNutri: "media",
+          cardioSugerido: "15 min Remo Z2 (20–24 spm, 120–132 ppm) o Bici Z2",
+          ejercicios: [
+            {
+              id: "curl_femoral",
+              nombre: "Curl femoral sentado en máquina",
+              series: 4,
+              repsObj: "12-15",
+              rirObj: "2-3",
+              descanso: 90,
+              prev: "S1: 30kg x 12, 10, 10 (960 kg)",
+              nota: "Cadena abierta segura para rodilla izq. Controla la vuelta."
+            },
+            {
+              id: "ext_cuadriceps",
+              nombre: "Extensión de cuádriceps en máquina",
+              series: 4,
+              repsObj: "12-15",
+              rirObj: "2-3",
+              descanso: 90,
+              prev: "S1: 50kg x 3x12 (1.800 kg)",
+              nota: "Controla los últimos 10° de extensión si molesta rodilla izq."
+            },
+            {
+              id: "hip_thrust",
+              nombre: "Hip thrust en máquina o puente de glúteo",
+              series: 3,
+              repsObj: "10-12",
+              rirObj: "3",
+              descanso: 90,
+              prev: "S1: 30kg x 3x10 (900 kg)",
+              nota: "Tibias verticales arriba para no cargar la rodilla."
+            },
+            {
+              id: "hiperextensiones_45",
+              nombre: "Hiperextensiones 45° (glúteo/isquio)",
+              series: 3,
+              repsObj: "12-15",
+              rirObj: "3",
+              descanso: 60,
+              prev: "S1: 12kg x 3x10 (360 kg)",
+              nota: "Bisagra de cadera; sube apretando glúteo sin hiperextender lumbar."
+            },
+            {
+              id: "curl_biceps_inclinado",
+              nombre: "Curl bíceps banco inclinado (agarre neutro)",
+              series: 3,
+              repsObj: "10-12",
+              rirObj: "2-3",
+              descanso: 60,
+              prev: "S1: 25x10, 30x10, 35x9 (rozó fallo)",
+              nota: "En S2 mantén RIR 2-3 sin llegar al fallo en la última serie."
+            },
+            {
+              id: "ext_triceps_cuerda",
+              nombre: "Extensión tríceps en polea con cuerda",
+              series: 3,
+              repsObj: "12-15",
+              rirObj: "2-3",
+              descanso: 60,
+              prev: "S1: 25kg x 12, 12, 10 (850 kg)",
+              nota: "Codos pegados al costado; abre la cuerda abajo."
+            },
+            {
+              id: "crunch_maquina",
+              nombre: "Crunch abdominal en máquina sentado",
+              series: 2,
+              repsObj: "12-15",
+              rirObj: "2-3",
+              descanso: 60,
+              prev: "S1: 30kg x 3x15 (1.350 kg)",
+              nota: "Flexiona columna dorsal exhalando, sin tirar de cuello."
+            }
+          ]
+        },
+        {
+          id: "jueves_torso_b",
+          nombre: "Jueves Mañana (Opcional) — Torso B",
+          tipoNutri: "doble",
+          cardioSugerido: "Tarde: 1h AAMM + 15-20m Remo (20-24 spm) + 15-20m Natación",
+          ejercicios: [
+            {
+              id: "jalon_ancho",
+              nombre: "Jalón al pecho agarre ancho (prono o neutro)",
+              series: 4,
+              repsObj: "10-12",
+              rirObj: "2-3",
+              descanso: 90,
+              prev: "Sin registro previo (opcional)",
+              nota: "No sobrecargar lumbar antes de AAMM de la tarde."
+            },
+            {
+              id: "press_vertical_conv",
+              nombre: "Press vertical máquina convergente (o mancuernas)",
+              series: 3,
+              repsObj: "10-12",
+              rirObj: "2-3",
+              descanso: 90,
+              prev: "Sin registro previo",
+              nota: "Agarre neutro y plano escapular para hombro izq."
+            },
+            {
+              id: "remo_polea_baja",
+              nombre: "Remo en polea baja sentado (agarre neutro)",
+              series: 3,
+              repsObj: "12-15",
+              rirObj: "2-3",
+              descanso: 75,
+              prev: "Sin registro previo",
+              nota: "Espalda neutra, sin tirones lumbares."
+            },
+            {
+              id: "pec_deck",
+              nombre: "Aperturas en máquina (Pec Deck)",
+              series: 3,
+              repsObj: "12-15",
+              rirObj: "2-3",
+              descanso: 60,
+              prev: "Sin registro previo",
+              nota: "No llevar brazos por detrás del plano del hombro."
+            },
+            {
+              id: "pajaros_maquina",
+              nombre: "Pájaros en máquina o polea (deltoide posterior)",
+              series: 3,
+              repsObj: "15",
+              rirObj: "2-3",
+              descanso: 60,
+              prev: "Sin registro previo",
+              nota: "Movimiento controlado sin encoger trapecio."
+            },
+            {
+              id: "rotacion_externa",
+              nombre: "Rotación externa de hombro con polea o banda",
+              series: 2,
+              repsObj: "15 / lado",
+              rirObj: "3",
+              descanso: 45,
+              prev: "Preventivo manguito rotador",
+              nota: "Codo pegado al costado (con toalla doblada si ayuda)."
+            }
+          ]
+        },
+        {
+          id: "fin_de_semana_opcional",
+          nombre: "Sáb / Dom (Opcional) — Apoyo Estructural",
+          tipoNutri: "media",
+          cardioSugerido: "15–20 min Elíptica Z2 (115–130 ppm)",
+          ejercicios: [
+            {
+              id: "abductores_maq",
+              nombre: "Abductores en máquina",
+              series: 3,
+              repsObj: "15",
+              rirObj: "3",
+              descanso: 60,
+              prev: "Estabilidad de cadera",
+              nota: "Controla la vuelta sin golpear placas."
+            },
+            {
+              id: "aductores_maq",
+              nombre: "Aductores en máquina",
+              series: 3,
+              repsObj: "15",
+              rirObj: "3",
+              descanso: 60,
+              prev: "Salud pélvica/rodilla",
+              nota: "Rango cómodo sin tirones."
+            },
+            {
+              id: "gemelo_sentado",
+              nombre: "Elevación de talones sentado en máquina",
+              series: 3,
+              repsObj: "15",
+              rirObj: "2-3",
+              descanso: 60,
+              prev: "Sóleo / tobillo",
+              nota: "Pausa de 1s abajo y arriba."
+            },
+            {
+              id: "remo_mancuerna_1m",
+              nombre: "Remo a una mano con mancuerna en banco",
+              series: 3,
+              repsObj: "10-12 / lado",
+              rirObj: "3",
+              descanso: 60,
+              prev: "Unilateral espalda",
+              nota: "Apoyo estable en banco, sin rotar tronco."
+            },
+            {
+              id: "floor_press",
+              nombre: "Floor Press con mancuernas (agarre neutro)",
+              series: 3,
+              repsObj: "10-12",
+              rirObj: "3",
+              descanso: 75,
+              prev: "Empuje seguro hombro",
+              nota: "El suelo limita la bajada y protege el manguito."
+            },
+            {
+              id: "curl_martillo",
+              nombre: "Curl martillo mancuernas",
+              series: 2,
+              repsObj: "12",
+              rirObj: "2-3",
+              descanso: 60,
+              prev: "Braquial/antebrazo",
+              nota: "Codos fijos, sin balanceo."
+            },
+            {
+              id: "press_frances_manc",
+              nombre: "Press francés mancuernas (agarre neutro)",
+              series: 2,
+              repsObj: "12",
+              rirObj: "2-3",
+              descanso: 60,
+              prev: "Tríceps",
+              nota: "Bajada controlada junto a las sienes."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+</script>
+<script>
+window.EJERCICIOS_VISUAL = {
+  // Generador de diagramas SVG animados offline por patrón de movimiento
+  _svgTemplate(tipo, etiqueta) {
+    const estilos = `
+      <style>
+        @keyframes pushMove { 0%,100%{transform:translateX(0)} 50%{transform:translateX(18px)} }
+        @keyframes pullMove { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-18px)} }
+        @keyframes upMove { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+        @keyframes legExt { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-48deg)} }
+        @keyframes legCurl { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(48deg)} }
+        @keyframes hipUp { 0%,100%{transform:translateY(8px)} 50%{transform:translateY(-10px)} }
+        .anim-push { animation: pushMove 2.2s ease-in-out infinite; }
+        .anim-pull { animation: pullMove 2.2s ease-in-out infinite; }
+        .anim-up { animation: upMove 2.2s ease-in-out infinite; }
+        .anim-leg-ext { transform-origin: 125px 100px; animation: legExt 2.4s ease-in-out infinite; }
+        .anim-leg-curl { transform-origin: 125px 100px; animation: legCurl 2.4s ease-in-out infinite; }
+        .anim-hip { animation: hipUp 2.4s ease-in-out infinite; }
+      </style>
+    `;
+
+    const formas = {
+      empuje_horiz: `
+        <svg viewBox="0 0 240 160" width="240" height="160">
+          ${estilos}
+          <rect x="45" y="45" width="16" height="75" rx="6" fill="#475569"/>
+          <circle cx="53" cy="32" r="11" fill="#94a3b8"/>
+          <rect x="61" y="55" width="28" height="45" rx="6" fill="#38bdf8" opacity="0.25"/>
+          <g class="anim-push">
+            <line x1="65" y1="68" x2="128" y2="68" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+            <rect x="128" y="52" width="10" height="32" rx="4" fill="#22c55e"/>
+            <path d="M148 68 L172 68 M164 60 L172 68 L164 76" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <text x="120" y="148" text-anchor="middle" fill="#94a3b8" font-size="11">${etiqueta}</text>
+        </svg>`,
+      tiron_horiz: `
+        <svg viewBox="0 0 240 160" width="240" height="160">
+          ${estilos}
+          <rect x="92" y="42" width="16" height="75" rx="6" fill="#475569"/>
+          <circle cx="100" cy="30" r="11" fill="#94a3b8"/>
+          <g class="anim-pull">
+            <line x1="168" y1="68" x2="108" y2="68" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+            <rect x="164" y="54" width="10" height="28" rx="4" fill="#22c55e"/>
+            <path d="M90 68 L66 68 M74 60 L66 68 L74 76" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <text x="120" y="148" text-anchor="middle" fill="#94a3b8" font-size="11">${etiqueta}</text>
+        </svg>`,
+      empuje_vert: `
+        <svg viewBox="0 0 240 160" width="240" height="160">
+          ${estilos}
+          <rect x="110" y="65" width="20" height="55" rx="6" fill="#475569"/>
+          <circle cx="120" cy="52" r="11" fill="#94a3b8"/>
+          <g class="anim-up">
+            <line x1="85" y1="55" x2="85" y2="30" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+            <line x1="155" y1="55" x2="155" y2="30" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+            <rect x="75" y="22" width="90" height="8" rx="4" fill="#22c55e"/>
+            <path d="M120 18 L120 5 M113 11 L120 5 L127 11" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <text x="120" y="148" text-anchor="middle" fill="#94a3b8" font-size="11">${etiqueta}</text>
+        </svg>`,
+      tiron_vert: `
+        <svg viewBox="0 0 240 160" width="240" height="160">
+          ${estilos}
+          <rect x="110" y="68" width="20" height="54" rx="6" fill="#475569"/>
+          <circle cx="120" cy="54" r="11" fill="#94a3b8"/>
+          <g class="anim-up">
+            <rect x="78" y="24" width="84" height="7" rx="3.5" fill="#22c55e"/>
+            <line x1="90" y1="31" x2="108" y2="70" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="150" y1="31" x2="132" y2="70" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <text x="120" y="148" text-anchor="middle" fill="#94a3b8" font-size="11">${etiqueta}</text>
+        </svg>`,
+      pierna_ext: `
+        <svg viewBox="0 0 240 160" width="240" height="160">
+          ${estilos}
+          <rect x="72" y="45" width="16" height="55" rx="6" fill="#475569"/>
+          <circle cx="80" cy="33" r="10" fill="#94a3b8"/>
+          <line x1="82" y1="100" x2="125" y2="100" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+          <g class="anim-leg-ext">
+            <line x1="125" y1="100" x2="125" y2="136" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="125" cy="136" r="6" fill="#22c55e"/>
+          </g>
+          <text x="120" y="152" text-anchor="middle" fill="#94a3b8" font-size="11">${etiqueta}</text>
+        </svg>`,
+      pierna_curl: `
+        <svg viewBox="0 0 240 160" width="240" height="160">
+          ${estilos}
+          <rect x="72" y="45" width="16" height="55" rx="6" fill="#475569"/>
+          <circle cx="80" cy="33" r="10" fill="#94a3b8"/>
+          <line x1="82" y1="100" x2="125" y2="100" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+          <g class="anim-leg-curl">
+            <line x1="125" y1="100" x2="162" y2="104" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="162" cy="104" r="6" fill="#22c55e"/>
+          </g>
+          <text x="120" y="152" text-anchor="middle" fill="#94a3b8" font-size="11">${etiqueta}</text>
+        </svg>`,
+      cadera: `
+        <svg viewBox="0 0 240 160" width="240" height="160">
+          ${estilos}
+          <rect x="42" y="74" width="28" height="44" rx="5" fill="#334155"/>
+          <g class="anim-hip">
+            <line x1="65" y1="78" x2="128" y2="88" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="105" cy="82" r="9" fill="#22c55e"/>
+          </g>
+          <line x1="128" y1="88" x2="132" y2="122" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+          <text x="120" y="148" text-anchor="middle" fill="#94a3b8" font-size="11">${etiqueta}</text>
+        </svg>`,
+      brazos_core: `
+        <svg viewBox="0 0 240 160" width="240" height="160">
+          ${estilos}
+          <rect x="110" y="55" width="20" height="58" rx="6" fill="#475569"/>
+          <circle cx="120" cy="40" r="11" fill="#94a3b8"/>
+          <g class="anim-up">
+            <line x1="105" y1="78" x2="82" y2="96" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="135" y1="78" x2="158" y2="96" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="80" cy="98" r="6" fill="#22c55e"/>
+            <circle cx="160" cy="98" r="6" fill="#22c55e"/>
+          </g>
+          <text x="120" y="148" text-anchor="middle" fill="#94a3b8" font-size="11">${etiqueta}</text>
+        </svg>`
+    };
+    return formas[tipo] || formas.empuje_horiz;
+  },
+
+  obtener(id) {
+    const mapa = {
+      press_pecho_conv: {
+        patron: "empuje_horiz",
+        etiqueta: "Empuje horizontal · Agarre neutro",
+        musculos: ["Pectoral", "Tríceps", "Deltoide anterior"],
+        claves: [
+          "Asiento ajustado para que los agarres queden a la altura de la línea media del pecho.",
+          "Agarre neutro y codos a ~45° del torso (protege el manguito rotador del hombro izquierdo).",
+          "Controla la bajada 2 s y empuja sin despegar las escápulas del respaldo."
+        ]
+      },
+      remo_pecho_apoyado: {
+        patron: "tiron_horiz",
+        etiqueta: "Tirón horizontal · Pecho apoyado",
+        musculos: ["Dorsal ancho", "Romboides", "Trapecio medio"],
+        claves: [
+          "Pecho firme contra la almohadilla para no cargar la zona lumbar.",
+          "Inicia el tirón juntando escápulas y llevando los codos hacia atrás.",
+          "Agarre neutro para minimizar tensión en hombro izquierdo."
+        ]
+      },
+      press_inclinado_manc: {
+        patron: "empuje_vert",
+        etiqueta: "Inclinado 30° · Plano escapular",
+        musculos: ["Pectoral superior", "Deltoide anterior", "Tríceps"],
+        claves: [
+          "Banco a 30° (no 45°) y mancuernas con agarre neutro o ligeramente diagonal.",
+          "Codos ligeramente adelantados respecto al tronco (plano escapular ~30°).",
+          "No bajes las mancuernas por debajo de la línea cómoda del hombro izquierdo."
+        ]
+      },
+      jalon_neutro: {
+        patron: "tiron_vert",
+        etiqueta: "Tirón vertical · Agarre neutro estrecho",
+        musculos: ["Dorsal ancho", "Bíceps", "Redondo mayor"],
+        claves: [
+          "Inclina el torso apenas 10–15° hacia atrás y lleva el triángulo al pecho alto.",
+          "Evita encoger los hombros hacia las orejas al subir."
+        ]
+      },
+      face_pull: {
+        patron: "tiron_horiz",
+        etiqueta: "Salud hombro · Rotación externa",
+        musculos: ["Deltoide posterior", "Manguito rotador", "Trapecio medio"],
+        claves: [
+          "Polea a la altura de la frente/ojos; tira separando los extremos de la cuerda.",
+          "Termina en posición de 'doble bíceps' con pulgares hacia atrás (rotación externa)."
+        ]
+      },
+      elev_laterales_polea: {
+        patron: "brazos_core",
+        etiqueta: "Deltoide medio · Polea baja",
+        musculos: ["Deltoide lateral"],
+        claves: [
+          "Polea baja cruzada por delante o detrás; eleva en plano escapular (~30° adelante).",
+          "Prohibido girar el pulgar hacia abajo (sin rotación interna) para cuidar el supraespinoso."
+        ]
+      },
+      curl_femoral: {
+        patron: "pierna_curl",
+        etiqueta: "Cadena abierta · Isquiosurales",
+        musculos: ["Isquiosurales"],
+        claves: [
+          "Alinea el eje de la máquina con la articulación de tu rodilla.",
+          "Cadena cinética abierta 100 % segura para tu rodilla izquierda; controla 2 s la extensión."
+        ]
+      },
+      ext_cuadriceps: {
+        patron: "pierna_ext",
+        etiqueta: "Cadena abierta · Cuádriceps",
+        musculos: ["Cuádriceps"],
+        claves: [
+          "Ajusta el rodillo justo encima del empeine/tobillo.",
+          "Si notas molestia en los últimos 10° arriba en rodilla izquierda, detén la subida justo antes del bloqueo."
+        ]
+      },
+      hip_thrust: {
+        patron: "cadera",
+        etiqueta: "Extensión cadera · Tibias verticales",
+        musculos: ["Glúteo mayor", "Isquiosurales"],
+        claves: [
+          "Coloca los pies de forma que las tibias queden verticales (90°) en la parte alta.",
+          "Evita que las rodillas se cierren hacia dentro y mantén mirada al frente."
+        ]
+      },
+      hiperextensiones_45: {
+        patron: "cadera",
+        etiqueta: "Bisagra de cadera · 45°",
+        musculos: ["Glúteo", "Isquiosurales", "Erectores"],
+        claves: [
+          "Almohadilla debajo de la cadera para permitir flexión desde la cadera, no desde la lumbar.",
+          "Sube apretando glúteo hasta quedar en línea recta (sin arquear atrás)."
+        ]
+      },
+      curl_biceps_inclinado: {
+        patron: "brazos_core",
+        etiqueta: "Bíceps banco inclinado · Neutro",
+        musculos: ["Bíceps braquial", "Braquial"],
+        claves: [
+          "Codos fijos apuntando al suelo; sube sin adelantar los hombros.",
+          "En Semana 2 quédate en RIR 2–3 (sin ir al fallo)."
+        ]
+      },
+      ext_triceps_cuerda: {
+        patron: "brazos_core",
+        etiqueta: "Tríceps polea alta · Cuerda",
+        musculos: ["Tríceps braquial"],
+        claves: [
+          "Codos pegados a los costados durante todo el recorrido.",
+          "Separa la cuerda abajo extendiendo el codo por completo."
+        ]
+      },
+      crunch_maquina: {
+        patron: "cadera",
+        etiqueta: "Core · Crunch sentado",
+        musculos: ["Recto abdominal"],
+        claves: [
+          "Sustituye al Pallof press. Exhala fuerte al flexionar el tronco hacia las rodillas.",
+          "Evita tirar con los brazos o el cuello."
+        ]
+      },
+      jalon_ancho: {
+        patron: "tiron_vert",
+        etiqueta: "Jalón ancho · Torso B",
+        musculos: ["Dorsal ancho", "Redondo mayor"],
+        claves: ["Tira hacia la clavícula abriendo el pecho, sin balanceo lumbar."]
+      },
+      press_vertical_conv: {
+        patron: "empuje_vert",
+        etiqueta: "Press vertical · Neutro",
+        musculos: ["Deltoide anterior/medio", "Tríceps"],
+        claves: ["Agarre neutro en máquina convergente; no bloquees con agresividad arriba."]
+      },
+      remo_polea_baja: {
+        patron: "tiron_horiz",
+        etiqueta: "Remo polea baja · Neutro",
+        musculos: ["Dorsal", "Espalda media"],
+        claves: ["Torso erguido; evita flexionar/extender la zona lumbar."]
+      },
+      pec_deck: {
+        patron: "empuje_horiz",
+        etiqueta: "Aperturas Pec Deck",
+        musculos: ["Pectoral mayor"],
+        claves: ["No dejes que los codos pasen por detrás de la línea de los hombros al abrir."]
+      },
+      pajaros_maquina: {
+        patron: "tiron_horiz",
+        etiqueta: "Deltoide posterior",
+        musculos: ["Deltoide posterior", "Trapecio medio"],
+        claves: ["Empuja hacia atrás en arco amplio sin encoger los hombros."]
+      },
+      rotacion_externa: {
+        patron: "brazos_core",
+        etiqueta: "Preventivo manguito rotador",
+        musculos: ["Infraespinoso", "Redondo menor"],
+        claves: ["Codo pegado al costado a 90°; giro lento y controlado sin peso excesivo."]
+      },
+      abductores_maq: {
+        patron: "pierna_ext",
+        etiqueta: "Abductores · Estabilidad cadera",
+        musculos: ["Glúteo medio"],
+        claves: ["Espalda apoyada, movimiento controlado sin rebotes."]
+      },
+      aductores_maq: {
+        patron: "pierna_curl",
+        etiqueta: "Aductores · Control pélvico",
+        musculos: ["Aductores"],
+        claves: ["Rango cómodo y controlado."]
+      },
+      gemelo_sentado: {
+        patron: "pierna_ext",
+        etiqueta: "Sóleo sentado",
+        musculos: ["Sóleo"],
+        claves: ["Pausa de 1 segundo en estiramiento máximo abajo y 1 segundo arriba."]
+      },
+      remo_mancuerna_1m: {
+        patron: "tiron_horiz",
+        etiqueta: "Remo unilateral mancuerna",
+        musculos: ["Dorsal ancho"],
+        claves: ["Lleva la mancuerna hacia la cadera, no hacia el pecho, sin girar el tronco."]
+      },
+      floor_press: {
+        patron: "empuje_horiz",
+        etiqueta: "Floor press neutro",
+        musculos: ["Pectoral", "Tríceps"],
+        claves: ["Los tríceps tocan el suelo suavemente en cada rep; protege el hombro izquierdo."]
+      },
+      curl_martillo: {
+        patron: "brazos_core",
+        etiqueta: "Curl martillo neutro",
+        musculos: ["Braquiorradial", "Braquial", "Bíceps"],
+        claves: ["Agarre neutro todo el recorrido, codos pegados."]
+      },
+      press_frances_manc: {
+        patron: "brazos_core",
+        etiqueta: "Press francés mancuernas",
+        musculos: ["Tríceps"],
+        claves: ["Agarre neutro, baja las mancuernas junto a las orejas sin abrir los codos."]
+      }
+    };
+    const info = mapa[id] || {
+      patron: "empuje_horiz",
+      etiqueta: "Técnica general",
+      musculos: ["General"],
+      claves: ["Ejecución controlada respetando RIR 2–3 y sin molestias articulares."]
+    };
+    return {
+      ...info,
+      svg: this._svgTemplate(info.patron, info.etiqueta)
+    };
+  }
+};
+
+</script>
+<script>
+// Generador ligero de archivos .xlsx (OOXML) 100% offline sin dependencias externas
+window.XlsxWriter = (function () {
+  const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) {
+      crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function strToBytes(str) {
+    return new TextEncoder().encode(str);
+  }
+
+  function escapeXml(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function colName(idx) {
+    let s = "";
+    let n = idx + 1;
+    while (n > 0) {
+      const m = (n - 1) % 26;
+      s = String.fromCharCode(65 + m) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  function buildSheetXml(rows) {
+    let xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+    rows.forEach((row, rIdx) => {
+      const rNum = rIdx + 1;
+      xml += `<row r="${rNum}">`;
+      row.forEach((val, cIdx) => {
+        if (val === null || val === undefined || val === "") return;
+        const ref = `${colName(cIdx)}${rNum}`;
+        if (typeof val === "number" && Number.isFinite(val)) {
+          xml += `<c r="${ref}"><v>${val}</v></c>`;
+        } else {
+          xml += `<c r="${ref}" t="inlineStr"><is><t>${escapeXml(val)}</t></is></c>`;
+        }
+      });
+      xml += "</row>";
+    });
+    xml += "</sheetData></worksheet>";
+    return xml;
+  }
+
+  function buildZip(files) {
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    files.forEach((file) => {
+      const nameBytes = strToBytes(file.name);
+      const dataBytes = strToBytes(file.content);
+      const crc = crc32(dataBytes);
+
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, dataBytes.length, true);
+      lv.setUint32(22, dataBytes.length, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+
+      localParts.push(lh, dataBytes);
+
+      const ch = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, dataBytes.length, true);
+      cv.setUint32(24, dataBytes.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+
+      centralParts.push(ch);
+      offset += lh.length + dataBytes.length;
+    });
+
+    const centralSize = centralParts.reduce((a, b) => a + b.length, 0);
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+  }
+
+  function createWorkbookBlob(sheets) {
+    const files = [
+      {
+        name: "[Content_Types].xml",
+        content:
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+          sheets.map((_, i) =>
+            `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+          ).join("") +
+          "</Types>"
+      },
+      {
+        name: "_rels/.rels",
+        content:
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+          "</Relationships>"
+      },
+      {
+        name: "xl/workbook.xml",
+        content:
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+          "<sheets>" +
+          sheets.map((s, i) =>
+            `<sheet name="${escapeXml(s.name.slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`
+          ).join("") +
+          "</sheets></workbook>"
+      },
+      {
+        name: "xl/_rels/workbook.xml.rels",
+        content:
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          sheets.map((_, i) =>
+            `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`
+          ).join("") +
+          "</Relationships>"
+      }
+    ];
+
+    sheets.forEach((s, i) => {
+      files.push({
+        name: `xl/worksheets/sheet${i + 1}.xml`,
+        content: buildSheetXml(s.rows)
+      });
+    });
+
+    return buildZip(files);
+  }
+
+  return { createWorkbookBlob };
+})();
+
+</script>
+<script>
+(function () {
+  const STORAGE_KEY = "entreno_hibrido_state_v1";
+  const CUSTOM_MEDIA_KEY = "entreno_custom_media_v1";
+  const memStorage = {};
+
+  function safeGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return memStorage[key] || null;
+    }
+  }
+
+  function safeSet(key, val) {
+    memStorage[key] = val;
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (_) {}
+  }
+
+  let plan = loadPlan();
+  let state = loadState();
+  let customMedia = loadCustomMedia();
+
+  // Cronómetro
+  let timerSeconds = 90;
+  let timerRemaining = 90;
+  let timerInterval = null;
+  let activeModalExId = null;
+
+  // Elementos DOM
+  const $ = (id) => document.getElementById(id);
+
+  function loadPlan() {
+    try {
+      const savedPlan = safeGet("entreno_custom_plan_v1");
+      if (savedPlan) return JSON.parse(savedPlan);
+    } catch (_) {}
+    return window.PLAN_ENTRENO;
+  }
+
+  function loadState() {
+    const def = {
+      selectedSemana: plan.semanas[0]?.id || "S2",
+      selectedDia: plan.semanas[0]?.dias[0]?.id || "lunes_torso_a",
+      registros: {},     // { [semanaId_diaId]: { fcReposo, sueno, ejercicios: { [exId]: { series: [{peso,reps,done}], rirReal, obs } }, postCardio: {} } }
+      sesionesLibres: [] // [{ id, fecha, actividad, duracion, distancia, fc, kcal, rpe, fcReposo, notas }]
+    };
+    try {
+      const raw = safeGet(STORAGE_KEY);
+      if (!raw) return def;
+      return { ...def, ...JSON.parse(raw) };
+    } catch (_) {
+      return def;
+    }
+  }
+
+  function saveState() {
+    safeSet(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function loadCustomMedia() {
+    try {
+      return JSON.parse(safeGet(CUSTOM_MEDIA_KEY) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveCustomMedia() {
+    try {
+      safeSet(CUSTOM_MEDIA_KEY, JSON.stringify(customMedia));
+    } catch (_) {
+      showToast("Archivo demasiado grande para caché local; usa imágenes/GIFs ligeros (<2 MB)");
+    }
+  }
+
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.remove("hidden");
+    clearTimeout(t._tid);
+    t._tid = setTimeout(() => t.classList.add("hidden"), 2500);
+  }
+
+  function getCurrentSemana() {
+    return plan.semanas.find((s) => s.id === state.selectedSemana) || plan.semanas[0];
+  }
+
+  function getCurrentDia() {
+    const sem = getCurrentSemana();
+    return sem.dias.find((d) => d.id === state.selectedDia) || sem.dias[0];
+  }
+
+  function getSessionKey() {
+    return `${state.selectedSemana}__${state.selectedDia}`;
+  }
+
+  function ensureSessionRecord() {
+    const key = getSessionKey();
+    if (!state.registros[key]) {
+      state.registros[key] = {
+        fecha: new Date().toISOString().slice(0, 10),
+        fcReposo: "",
+        sueno: "",
+        ejercicios: {},
+        postCardio: { tipo: "", min: "", fc: "", kcal: "", notas: "" }
+      };
+    }
+    return state.registros[key];
+  }
+
+  // Navegación inferior
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      btn.classList.add("active");
+      $(`view-${btn.dataset.view}`).classList.add("active");
+      if (btn.dataset.view === "exportar") renderExportView();
+      if (btn.dataset.view === "libre") renderLibreList();
+    });
+  });
+
+  // Selectores Semana / Día
+  function populateSelectors() {
+    const selSem = $("selectSemana");
+    selSem.innerHTML = plan.semanas.map((s) => `<option value="${s.id}">${s.nombre}</option>`).join("");
+    selSem.value = getCurrentSemana().id;
+
+    const selDia = $("selectDia");
+    const sem = getCurrentSemana();
+    selDia.innerHTML = sem.dias.map((d) => `<option value="${d.id}">${d.nombre}</option>`).join("");
+    selDia.value = getCurrentDia().id;
+  }
+
+  $("selectSemana").addEventListener("change", (e) => {
+    state.selectedSemana = e.target.value;
+    state.selectedDia = getCurrentSemana().dias[0].id;
+    saveState();
+    populateSelectors();
+    renderEntrenoView();
+  });
+
+  $("selectDia").addEventListener("change", (e) => {
+    state.selectedDia = e.target.value;
+    saveState();
+    renderEntrenoView();
+  });
+
+  // Nutrición
+  function updateNutritionBar(tipo) {
+    const info = plan.nutricion[tipo] || plan.nutricion.media;
+    $("nutriKcal").textContent = info.kcal;
+    $("nutriMacros").textContent = info.macros;
+    $("nutriDayType").value = tipo;
+  }
+
+  $("nutriDayType").addEventListener("change", (e) => {
+    updateNutritionBar(e.target.value);
+  });
+
+  // Render vista entreno
+  function renderEntrenoView() {
+    const sem = getCurrentSemana();
+    const dia = getCurrentDia();
+    $("badgeBloque").textContent = `${plan.bloqueNombre} · ${sem.id}`;
+    updateNutritionBar(dia.tipoNutri || "media");
+
+    const rec = ensureSessionRecord();
+    $("inputFcReposo").value = rec.fcReposo || "";
+    $("inputSuenoFatiga").value = rec.sueno || "";
+
+    const container = $("sessionContainer");
+    container.innerHTML = "";
+
+    dia.ejercicios.forEach((ex) => {
+      if (!rec.ejercicios[ex.id]) {
+        rec.ejercicios[ex.id] = {
+          series: Array.from({ length: ex.series }, () => ({ peso: "", reps: "", done: false })),
+          rirReal: "",
+          obs: ""
+        };
+      }
+      const exRec = rec.ejercicios[ex.id];
+      while (exRec.series.length < ex.series) {
+        exRec.series.push({ peso: "", reps: "", done: false });
+      }
+
+      const tonelaje = calcExTonelaje(exRec.series);
+      const allDone = exRec.series.every((s) => s.done);
+
+      const card = document.createElement("div");
+      card.className = `exercise-card ${allDone ? "completed" : ""}`;
+      card.innerHTML = `
+        <div class="ex-header">
+          <div>
+            <h3 class="ex-title">${ex.nombre}</h3>
+            <div class="ex-badges">
+              <span class="tag">${ex.series}×${ex.repsObj} · RIR ${ex.rirObj}</span>
+              <span class="tag tag-ton" id="ton-${ex.id}">${tonelaje} kg</span>
+              <span class="tag tag-prev">${ex.prev}</span>
+            </div>
+          </div>
+          <button type="button" class="btn-visual" data-ex="${ex.id}">👁 Ver guía</button>
+        </div>
+        <p class="ex-note-biomec">${ex.nota}</p>
+        <div class="sets-list">
+          ${exRec.series.map((s, idx) => `
+            <div class="set-row">
+              <span class="set-label">S${idx + 1}</span>
+              <div class="set-input-wrap">
+                <input type="number" step="0.5" inputmode="decimal" placeholder="kg"
+                  data-ex="${ex.id}" data-idx="${idx}" data-field="peso" value="${s.peso}" />
+                <span class="set-unit">kg</span>
+              </div>
+              <div class="set-input-wrap">
+                <input type="number" inputmode="numeric" placeholder="reps"
+                  data-ex="${ex.id}" data-idx="${idx}" data-field="reps" value="${s.reps}" />
+                <span class="set-unit">r</span>
+              </div>
+              <button type="button" class="btn-set-done ${s.done ? "active" : ""}"
+                data-ex="${ex.id}" data-idx="${idx}" data-rest="${ex.descanso || 90}">✓</button>
+            </div>
+          `).join("")}
+        </div>
+        <div class="ex-footer">
+          <input type="text" placeholder="RIR real" data-ex="${ex.id}" data-meta="rirReal" value="${exRec.rirReal || ""}" />
+          <input type="text" placeholder="Notas (molestias, asiento...)" data-ex="${ex.id}" data-meta="obs" value="${exRec.obs || ""}" />
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    // Post-cardio
+    const pc = rec.postCardio || {};
+    $("postCardioTipo").value = pc.tipo || "";
+    $("postCardioMin").value = pc.min || "";
+    $("postCardioFc").value = pc.fc || "";
+    $("postCardioKcal").value = pc.kcal || "";
+    $("postCardioNotas").value = pc.notas || "";
+    const sugeridoEl = $("postCardioCard").querySelector(".card-subtitle");
+    sugeridoEl.textContent = `Cardio post-pesas (${dia.cardioSugerido})`;
+  }
+
+  function calcExTonelaje(series) {
+    return series.reduce((sum, s) => {
+      const p = parseFloat(s.peso);
+      const r = parseFloat(s.reps);
+      return sum + (Number.isFinite(p) && Number.isFinite(r) ? p * r : 0);
+    }, 0);
+  }
+
+  // Delegación de eventos en ejercicios
+  $("sessionContainer").addEventListener("input", (e) => {
+    const t = e.target;
+    const exId = t.dataset.ex;
+    if (!exId) return;
+    const rec = ensureSessionRecord();
+    const exRec = rec.ejercicios[exId];
+
+    if (t.dataset.field) {
+      const idx = Number(t.dataset.idx);
+      exRec.series[idx][t.dataset.field] = t.value;
+      const tonEl = $(`ton-${exId}`);
+      if (tonEl) tonEl.textContent = `${calcExTonelaje(exRec.series)} kg`;
+      saveState();
+    } else if (t.dataset.meta) {
+      exRec[t.dataset.meta] = t.value;
+      saveState();
+    }
+  });
+
+  $("sessionContainer").addEventListener("click", (e) => {
+    const btnVisual = e.target.closest(".btn-visual");
+    if (btnVisual) {
+      openExerciseModal(btnVisual.dataset.ex);
+      return;
+    }
+    const btnDone = e.target.closest(".btn-set-done");
+    if (btnDone) {
+      const exId = btnDone.dataset.ex;
+      const idx = Number(btnDone.dataset.idx);
+      const rec = ensureSessionRecord();
+      const s = rec.ejercicios[exId].series[idx];
+      s.done = !s.done;
+      btnDone.classList.toggle("active", s.done);
+      btnDone.closest(".exercise-card").classList.toggle(
+        "completed",
+        rec.ejercicios[exId].series.every((x) => x.done)
+      );
+      saveState();
+      if (s.done) {
+        const rest = Number(btnDone.dataset.rest) || 90;
+        startTimer(rest);
+      }
+    }
+  });
+
+  // Biometría y post-cardio listeners
+  ["inputFcReposo", "inputSuenoFatiga"].forEach((id) => {
+    $(id).addEventListener("input", () => {
+      const rec = ensureSessionRecord();
+      rec.fcReposo = $("inputFcReposo").value;
+      rec.sueno = $("inputSuenoFatiga").value;
+      saveState();
+    });
+  });
+
+  ["postCardioTipo", "postCardioMin", "postCardioFc", "postCardioKcal", "postCardioNotas"].forEach((id) => {
+    $(id).addEventListener("input", () => {
+      const rec = ensureSessionRecord();
+      rec.postCardio = {
+        tipo: $("postCardioTipo").value,
+        min: $("postCardioMin").value,
+        fc: $("postCardioFc").value,
+        kcal: $("postCardioKcal").value,
+        notas: $("postCardioNotas").value
+      };
+      saveState();
+    });
+  });
+
+  // Cronómetro
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function updateTimerUI() {
+    $("timerDisplay").textContent = formatTime(timerRemaining);
+    $("timerHeaderText").textContent = timerInterval ? formatTime(timerRemaining) : "Descanso";
+  }
+
+  function startTimer(sec) {
+    if (sec) {
+      timerSeconds = sec;
+      timerRemaining = sec;
+    }
+    clearInterval(timerInterval);
+    $("timerDrawer").classList.remove("hidden");
+    updateTimerUI();
+    timerInterval = setInterval(() => {
+      timerRemaining--;
+      updateTimerUI();
+      if (timerRemaining <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        updateTimerUI();
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        showToast("⏱ Descanso completado — ¡Siguiente serie!");
+      }
+    }, 1000);
+  }
+
+  $("btnTimerToggle").addEventListener("click", () => $("timerDrawer").classList.toggle("hidden"));
+  $("btnTimerClose").addEventListener("click", () => $("timerDrawer").classList.add("hidden"));
+  $("btnTimerStart").addEventListener("click", () => {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      $("btnTimerStart").textContent = "Reanudar";
+      updateTimerUI();
+    } else {
+      $("btnTimerStart").textContent = "Pausar";
+      startTimer(timerRemaining || timerSeconds);
+    }
+  });
+  $("btnTimerReset").addEventListener("click", () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerRemaining = timerSeconds;
+    $("btnTimerStart").textContent = "Iniciar";
+    updateTimerUI();
+  });
+  document.querySelectorAll(".timer-presets .btn-chip").forEach((b) => {
+    b.addEventListener("click", () => {
+      $("btnTimerStart").textContent = "Pausar";
+      startTimer(Number(b.dataset.sec));
+    });
+  });
+
+  // Modal Guía Visual
+  function openExerciseModal(exId) {
+    activeModalExId = exId;
+    const dia = getCurrentDia();
+    const ex = dia.ejercicios.find((x) => x.id === exId) || { nombre: exId };
+    const vis = window.EJERCICIOS_VISUAL.obtener(exId);
+
+    $("modalTitle").textContent = ex.nombre;
+    $("modalMeta").innerHTML = vis.musculos.map((m) => `<span class="tag">${m}</span>`).join("");
+    $("modalCuesList").innerHTML = vis.claves.map((c) => `<li>${c}</li>`).join("");
+
+    renderModalMedia(exId, vis.svg);
+    $("exerciseModal").classList.remove("hidden");
+  }
+
+  function renderModalMedia(exId, fallbackSvg) {
+    const custom = customMedia[exId];
+    const stage = $("modalVisual");
+    if (custom && custom.dataUrl) {
+      if (custom.type.startsWith("video/")) {
+        stage.innerHTML = `<video src="${custom.dataUrl}" controls loop autoplay muted playsinline></video>`;
+      } else {
+        stage.innerHTML = `<img src="${custom.dataUrl}" alt="Demostración ejercicio" />`;
+      }
+      $("btnRemoveCustomMedia").classList.remove("hidden");
+    } else {
+      stage.innerHTML = fallbackSvg;
+      $("btnRemoveCustomMedia").classList.add("hidden");
+    }
+  }
+
+  $("btnCloseModal").addEventListener("click", () => $("exerciseModal").classList.add("hidden"));
+  $("exerciseModal").addEventListener("click", (e) => {
+    if (e.target === $("exerciseModal")) $("exerciseModal").classList.add("hidden");
+  });
+
+  $("inputCustomMedia").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file || !activeModalExId) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      customMedia[activeModalExId] = { type: file.type, dataUrl: reader.result };
+      saveCustomMedia();
+      const vis = window.EJERCICIOS_VISUAL.obtener(activeModalExId);
+      renderModalMedia(activeModalExId, vis.svg);
+      showToast("Archivo visual adjuntado en el móvil");
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  });
+
+  $("btnRemoveCustomMedia").addEventListener("click", () => {
+    if (!activeModalExId) return;
+    delete customMedia[activeModalExId];
+    saveCustomMedia();
+    const vis = window.EJERCICIOS_VISUAL.obtener(activeModalExId);
+    renderModalMedia(activeModalExId, vis.svg);
+  });
+
+  // Sesiones Libres ("Sin formato")
+  $("libreFecha").value = new Date().toISOString().slice(0, 10);
+
+  document.querySelectorAll("#quickLibreTags .btn-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $("libreActividad").value = btn.dataset.act;
+    });
+  });
+
+  $("formLibre").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const item = {
+      id: Date.now().toString(36),
+      semana: state.selectedSemana,
+      fecha: $("libreFecha").value,
+      actividad: $("libreActividad").value.trim(),
+      duracion: $("libreDuracion").value.trim(),
+      distancia: $("libreDistancia").value.trim(),
+      fc: $("libreFc").value.trim(),
+      kcal: $("libreKcal").value.trim(),
+      rpe: $("libreRpe").value.trim(),
+      fcReposo: $("libreFcReposo").value.trim(),
+      notas: $("libreNotas").value.trim()
+    };
+    state.sesionesLibres.unshift(item);
+    saveState();
+    e.target.reset();
+    $("libreFecha").value = new Date().toISOString().slice(0, 10);
+    renderLibreList();
+    showToast("Sesión libre guardada");
+  });
+
+  function renderLibreList() {
+    const list = $("libreList");
+    const items = state.sesionesLibres;
+    $("libreCount").textContent = items.length;
+    if (!items.length) {
+      list.innerHTML = `<p class="muted-text">Aún no hay sesiones libres registradas.</p>`;
+      return;
+    }
+    list.innerHTML = items.map((it) => `
+      <div class="libre-item">
+        <div>
+          <div class="libre-item-title">${it.actividad} <span class="muted-text">(${it.fecha})</span></div>
+          <div class="libre-item-meta">
+            ${it.duracion ? it.duracion + " min" : ""}
+            ${it.distancia ? " · " + it.distancia : ""}
+            ${it.fc ? " · " + it.fc + " ppm" : ""}
+            ${it.kcal ? " · " + it.kcal + " kcal" : ""}
+            ${it.rpe ? " · RPE " + it.rpe + "/10" : ""}
+          </div>
+          ${it.notas ? `<div class="libre-item-meta">${it.notas}</div>` : ""}
+        </div>
+        <button type="button" class="btn-del-libre" data-id="${it.id}" title="Eliminar">✕</button>
+      </div>
+    `).join("");
+  }
+
+  $("libreList").addEventListener("click", (e) => {
+    const btn = e.target.closest(".btn-del-libre");
+    if (!btn) return;
+    state.sesionesLibres = state.sesionesLibres.filter((x) => x.id !== btn.dataset.id);
+    saveState();
+    renderLibreList();
+  });
+
+  // Exportación y Resumen
+  function buildWeekSummaryData() {
+    const sem = getCurrentSemana();
+    const pesasRows = [];
+    const cardioRows = [];
+    let totalTonelaje = 0;
+    let sesionesPesasCount = 0;
+
+    sem.dias.forEach((dia) => {
+      const key = `${sem.id}__${dia.id}`;
+      const rec = state.registros[key];
+      if (!rec) return;
+
+      let diaTieneDatos = false;
+      dia.ejercicios.forEach((ex) => {
+        const exRec = rec.ejercicios?.[ex.id];
+        if (!exRec) return;
+        const ton = calcExTonelaje(exRec.series);
+        const hayAlgo = exRec.series.some((s) => s.peso || s.reps);
+        if (hayAlgo) {
+          diaTieneDatos = true;
+          totalTonelaje += ton;
+          pesasRows.push({
+            semana: sem.id,
+            dia: dia.nombre,
+            ejercicio: ex.nombre,
+            objetivo: `${ex.series}x${ex.repsObj}`,
+            series: exRec.series,
+            rirObj: ex.rirObj,
+            rirReal: exRec.rirReal || "",
+            tonelaje: ton,
+            obs: exRec.obs || ""
+          });
+        }
+      });
+
+      if (diaTieneDatos) sesionesPesasCount++;
+
+      const pc = rec.postCardio;
+      if (pc && (pc.tipo || pc.min || pc.fc)) {
+        cardioRows.push({
+          fecha: rec.fecha || "",
+          origen: `${dia.nombre} (post-pesas)`,
+          actividad: pc.tipo || "Cardio post-pesas",
+          duracion: pc.min || "",
+          distancia: "",
+          fc: pc.fc || "",
+          kcal: pc.kcal || "",
+          fcReposo: rec.fcReposo || "",
+          suenoRpe: rec.sueno || "",
+          notas: pc.notas || ""
+        });
+      }
+    });
+
+    state.sesionesLibres.forEach((l) => {
+      cardioRows.push({
+        fecha: l.fecha,
+        origen: "Sesión Libre",
+        actividad: l.actividad,
+        duracion: l.duracion,
+        distancia: l.distancia,
+        fc: l.fc,
+        kcal: l.kcal,
+        fcReposo: l.fcReposo,
+        suenoRpe: l.rpe ? `RPE ${l.rpe}` : "",
+        notas: l.notas
+      });
+    });
+
+    return { sem, pesasRows, cardioRows, totalTonelaje, sesionesPesasCount };
+  }
+
+  function renderExportView() {
+    const data = buildWeekSummaryData();
+    $("statTonelaje").textContent = `${data.totalTonelaje} kg`;
+    $("statSesiones").textContent = data.sesionesPesasCount;
+    $("statLibres").textContent = data.cardioRows.length;
+    $("previewTexto").textContent = buildChatSummaryText(data);
+  }
+
+  function buildChatSummaryText(data) {
+    const lines = [`RESUMEN ${data.sem.nombre} (${plan.bloqueNombre})`, `Tonelaje total pesas: ${data.totalTonelaje} kg`, ""];
+    if (data.pesasRows.length) {
+      lines.push("--- PESAS ---");
+      let lastDia = "";
+      data.pesasRows.forEach((r) => {
+        if (r.dia !== lastDia) {
+          lines.push(`\n[${r.dia}]`);
+          lastDia = r.dia;
+        }
+        const sTxt = r.series.filter((s) => s.peso || s.reps).map((s) => `${s.peso || 0}x${s.reps || 0}`).join(", ");
+        lines.push(`- ${r.ejercicio}: ${sTxt} | Ton: ${r.tonelaje} kg${r.rirReal ? ` | RIR: ${r.rirReal}` : ""}${r.obs ? ` | Nota: ${r.obs}` : ""}`);
+      });
+    }
+    if (data.cardioRows.length) {
+      lines.push("\n--- CARDIO Y SESIONES LIBRES ---");
+      data.cardioRows.forEach((c) => {
+        lines.push(`- ${c.fecha} | ${c.actividad}: ${c.duracion || "-"} min${c.distancia ? ", " + c.distancia : ""}${c.fc ? ", " + c.fc + " ppm" : ""}${c.kcal ? ", " + c.kcal + " kcal" : ""}${c.notas ? " (" + c.notas + ")" : ""}`);
+      });
+    }
+    return lines.join("\n");
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  $("btnExportXlsx").addEventListener("click", () => {
+    const data = buildWeekSummaryData();
+    const pesasSheet = [
+      ["Semana", "Día", "Ejercicio", "Objetivo", "S1 Peso", "S1 Reps", "S2 Peso", "S2 Reps", "S3 Peso", "S3 Reps", "S4 Peso", "S4 Reps", "RIR Obj", "RIR Real", "Tonelaje (kg)", "Observaciones"]
+    ];
+    data.pesasRows.forEach((r) => {
+      const row = [r.semana, r.dia, r.ejercicio, r.objetivo];
+      for (let i = 0; i < 4; i++) {
+        const s = r.series[i] || {};
+        row.push(s.peso ? Number(s.peso) : "", s.reps ? Number(s.reps) : "");
+      }
+      row.push(r.rirObj, r.rirReal, r.tonelaje, r.obs);
+      pesasSheet.push(row);
+    });
+
+    const cardioSheet = [
+      ["Fecha", "Origen", "Actividad", "Duración (min)", "Distancia", "FC Media (ppm)", "Kcal", "FC Reposo", "Sueño / RPE", "Observaciones"]
+    ];
+    data.cardioRows.forEach((c) => {
+      cardioSheet.push([
+        c.fecha, c.origen, c.actividad,
+        c.duracion ? Number(c.duracion) : "",
+        c.distancia,
+        c.fc ? Number(c.fc) : "",
+        c.kcal ? Number(c.kcal) : "",
+        c.fcReposo ? Number(c.fcReposo) : "",
+        c.suenoRpe, c.notas
+      ]);
+    });
+
+    const resumenSheet = [
+      ["Bloque", plan.bloqueNombre],
+      ["Semana", data.sem.nombre],
+      ["Tonelaje Total (kg)", data.totalTonelaje],
+      ["Sesiones Pesas", data.sesionesPesasCount],
+      ["Sesiones Cardio/Libres", data.cardioRows.length]
+    ];
+
+    const blob = window.XlsxWriter.createWorkbookBlob([
+      { name: "Pesas", rows: pesasSheet },
+      { name: "Cardio y Libres", rows: cardioSheet },
+      { name: "Resumen", rows: resumenSheet }
+    ]);
+    downloadBlob(blob, `registro_entreno_${data.sem.id}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    showToast("Excel (.xlsx) exportado");
+  });
+
+  $("btnExportCsv").addEventListener("click", () => {
+    const data = buildWeekSummaryData();
+    const sep = ";";
+    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const lines = [
+      ["Tipo", "Fecha/Día", "Actividad/Ejercicio", "S1", "S2", "S3", "S4", "RIR/RPE", "Tonelaje/Duración", "FC Media", "Kcal", "Notas"].map(esc).join(sep)
+    ];
+    data.pesasRows.forEach((r) => {
+      const sCols = [0, 1, 2, 3].map((i) => {
+        const s = r.series[i];
+        return s && (s.peso || s.reps) ? `${s.peso || 0}x${s.reps || 0}` : "";
+      });
+      lines.push(["Pesas", r.dia, r.ejercicio, ...sCols, r.rirReal || r.rirObj, `${r.tonelaje} kg`, "", "", r.obs].map(esc).join(sep));
+    });
+    data.cardioRows.forEach((c) => {
+      lines.push([c.origen, c.fecha, c.actividad, "", "", "", "", c.suenoRpe, `${c.duracion} min ${c.distancia}`.trim(), c.fc, c.kcal, c.notas].map(esc).join(sep));
+    });
+    const csvContent = "\uFEFF" + lines.join("\r\n");
+    downloadBlob(new Blob([csvContent], { type: "text/csv;charset=utf-8;" }), `registro_entreno_${data.sem.id}.csv`);
+    showToast("CSV exportado");
+  });
+
+  $("btnCopyResumen").addEventListener("click", async () => {
+    const txt = buildChatSummaryText(buildWeekSummaryData());
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast("Resumen copiado al portapapeles");
+    } catch (_) {
+      showToast("No se pudo copiar automáticamente; usa la vista previa");
+    }
+  });
+
+  $("btnExportJson").addEventListener("click", () => {
+    const payload = { plan, state, exportedAt: new Date().toISOString() };
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), `backup_entreno_${new Date().toISOString().slice(0, 10)}.json`);
+  });
+
+  $("inputImportJson").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(reader.result);
+        if (obj.semanas && obj.nutricion) {
+          plan = obj;
+          safeSet("entreno_custom_plan_v1", JSON.stringify(plan));
+          state.selectedSemana = plan.semanas[0].id;
+          state.selectedDia = plan.semanas[0].dias[0].id;
+          saveState();
+          populateSelectors();
+          renderEntrenoView();
+          showToast("Nuevo plan / mesociclo cargado");
+        } else if (obj.state) {
+          state = obj.state;
+          saveState();
+          populateSelectors();
+          renderEntrenoView();
+          showToast("Backup restaurado");
+        }
+      } catch (_) {
+        showToast("Archivo JSON no válido");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  $("btnClearWeek").addEventListener("click", () => {
+    if (!confirm("¿Seguro que quieres borrar los registros de la semana actual en este dispositivo?")) return;
+    const semId = getCurrentSemana().id;
+    Object.keys(state.registros).forEach((k) => {
+      if (k.startsWith(`${semId}__`)) delete state.registros[k];
+    });
+    state.sesionesLibres = state.sesionesLibres.filter((l) => l.semana !== semId);
+    saveState();
+    renderEntrenoView();
+    renderExportView();
+    showToast("Registros de la semana limpiados");
+  });
+
+  let deferredInstallPrompt = null;
+  const btnInstallApp = $("btnInstallApp");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (btnInstallApp) btnInstallApp.classList.remove("hidden");
+  });
+  if (btnInstallApp) {
+    btnInstallApp.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      btnInstallApp.classList.add("hidden");
+    });
+  }
+  window.addEventListener("appinstalled", () => {
+    if (btnInstallApp) btnInstallApp.classList.add("hidden");
+    showToast("App instalada en el dispositivo");
+  });
+
+  // Registro Service Worker (solo funciona en http/https local, no en file://)
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  // Inicialización
+  populateSelectors();
+  renderEntrenoView();
+})();
+
+</script>
+</body>
+</html>
