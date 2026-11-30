@@ -1190,7 +1190,10 @@ input:focus, select:focus, textarea:focus {
         </div>
 
         <div class="card">
-          <h3 class="card-subtitle">Actividades registradas (<span id="libreCount">0</span>)</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <h3 class="card-subtitle" style="margin:0;">Actividades registradas (<span id="libreCount">0</span>)</h3>
+            <button type="button" class="btn-danger btn-sm" id="btnClearLibres">🗑 Limpiar</button>
+          </div>
           <div id="libreList" class="libre-list"></div>
         </div>
       </section>
@@ -2712,6 +2715,16 @@ window.XlsxWriter = (function () {
     `).join("");
   }
 
+  $("btnClearLibres").addEventListener("click", () => {
+    if (!state.sesionesLibres.length) return;
+    if (!confirm("¿Seguro que quieres limpiar todas las actividades libres registradas?")) return;
+    state.sesionesLibres = [];
+    resetLibreForm();
+    saveState();
+    renderLibreList();
+    showToast("Actividades libres limpiadas");
+  });
+
   $("libreList").addEventListener("click", (e) => {
     const editBtn = e.target.closest("[data-edit-id]");
     if (editBtn) {
@@ -3046,6 +3059,16 @@ window.XlsxWriter = (function () {
         const cleaned = stripJsonComments(String(reader.result || ""));
         const obj = JSON.parse(cleaned);
         if (Array.isArray(obj.semanas)) {
+          const hasPrevData =
+            Object.keys(state.registros || {}).length > 0 ||
+            (state.sesionesPesasLibres || []).length > 0 ||
+            (state.sesionesLibres || []).length > 0;
+          if (hasPrevData && confirm("Se ha cargado el nuevo plan. ¿Quieres limpiar los registros y actividades libres del bloque anterior para empezar limpio?\n\nAceptar = Empezar bloque limpio\nCancelar = Conservar registros anteriores")) {
+            state.registros = {};
+            state.sesionesPesasLibres = [];
+            state.selectedLibreSessionId = "";
+            state.sesionesLibres = [];
+          }
           plan = obj;
           safeSet(PLAN_KEY, JSON.stringify(plan));
           state.selectedSemana = plan.semanas[0]?.id || "";
@@ -3054,6 +3077,8 @@ window.XlsxWriter = (function () {
           saveState();
           populateSelectors();
           renderEntrenoView();
+          renderLibreList();
+          renderExportView();
           showToast("Plan cargado correctamente");
         } else if (obj.state) {
           if (obj.plan && Array.isArray(obj.plan.semanas)) {
