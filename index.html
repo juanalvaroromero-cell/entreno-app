@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-    <style>
+  <style>
 :root {
   --bg: #0b1120;
   --surface: #151e32;
@@ -51,7 +51,7 @@ html, body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 82px;
+  padding-bottom: 84px;
 }
 
 /* Cabecera */
@@ -101,8 +101,8 @@ html, body {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 8px 12px;
-  font-size: 14px;
+  padding: 8px 11px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -187,6 +187,34 @@ html, body {
 
 .view.active {
   display: block;
+}
+
+/* Selector de modo Rutina / Libre */
+.mode-switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 5px;
+  margin-bottom: 12px;
+}
+
+.mode-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 9px;
+  padding: 9px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: var(--accent-strong);
+  color: #fff;
 }
 
 .card, .selector-card, .biometrics-card {
@@ -297,17 +325,24 @@ input:focus, select:focus, textarea:focus {
 .ex-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 5px;
+  gap: 5px;
+  margin-top: 6px;
 }
 
 .tag {
-  font-size: 12px;
+  font-size: 11.5px;
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--border);
+}
+
+.tag-muscle {
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  font-weight: 700;
 }
 
 .tag-prev {
@@ -320,6 +355,7 @@ input:focus, select:focus, textarea:focus {
   color: #86efac;
   border-color: rgba(34, 197, 94, 0.4);
   background: rgba(34, 197, 94, 0.1);
+  font-weight: 700;
 }
 
 .btn-visual {
@@ -328,10 +364,31 @@ input:focus, select:focus, textarea:focus {
   border: 1px solid rgba(56, 189, 248, 0.4);
   border-radius: 9px;
   padding: 7px 10px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.ex-special-banner {
+  margin: 8px 0 4px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fef08a;
+  background: rgba(245, 158, 11, 0.14);
+  border-left: 3px solid var(--warning);
+}
+
+.ex-alt-box {
+  margin: 6px 0;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px dashed var(--border);
 }
 
 .ex-note-biomec {
@@ -348,13 +405,20 @@ input:focus, select:focus, textarea:focus {
 .sets-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   margin-top: 8px;
+}
+
+.set-block {
+  background: rgba(11, 17, 32, 0.45);
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  border-radius: 10px;
+  padding: 7px;
 }
 
 .set-row {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) 40px;
+  grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr) 40px;
   gap: 6px;
   align-items: center;
 }
@@ -373,7 +437,7 @@ input:focus, select:focus, textarea:focus {
 
 .set-input-wrap input {
   text-align: center;
-  padding: 9px 22px 9px 4px;
+  padding: 8px 22px 8px 4px;
   font-weight: 600;
 }
 
@@ -404,11 +468,47 @@ input:focus, select:focus, textarea:focus {
   font-weight: 800;
 }
 
+.set-note-input {
+  margin-top: 6px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.sets-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 .ex-footer {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
   gap: 8px;
   margin-top: 10px;
+}
+
+/* Cardio post-pesas 1 y 2 */
+.cardio-subblock {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.cardio-subblock:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.cardio-subhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
 }
 
 /* Botones */
@@ -468,7 +568,32 @@ input:focus, select:focus, textarea:focus {
   cursor: pointer;
 }
 
-/* Sesión libre */
+.inline-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Modo libre de pesas */
+.libre-session-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.libre-session-bar select {
+  flex: 1;
+}
+
+.manual-ex-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+}
+
+/* Sesión libre actividad */
 .quick-tags {
   display: flex;
   flex-wrap: wrap;
@@ -478,6 +603,21 @@ input:focus, select:focus, textarea:focus {
 
 .form-libre .btn-primary {
   margin-top: 12px;
+}
+
+.editing-banner {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 
 .libre-list {
@@ -497,6 +637,11 @@ input:focus, select:focus, textarea:focus {
   gap: 8px;
 }
 
+.libre-item-info {
+  min-width: 0;
+  flex: 1;
+}
+
 .libre-item-title {
   font-weight: 700;
   font-size: 15px;
@@ -506,15 +651,28 @@ input:focus, select:focus, textarea:focus {
   font-size: 12.5px;
   color: var(--text-muted);
   margin-top: 2px;
+  overflow-wrap: break-word;
+}
+
+.libre-item-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-edit-libre, .btn-del-libre {
+  background: transparent;
+  border: none;
+  font-size: 17px;
+  cursor: pointer;
+  padding: 3px 6px;
+}
+
+.btn-edit-libre {
+  color: var(--accent);
 }
 
 .btn-del-libre {
-  background: transparent;
-  border: none;
   color: var(--danger);
-  font-size: 18px;
-  cursor: pointer;
-  padding: 2px 6px;
 }
 
 /* Exportar y stats */
@@ -536,7 +694,7 @@ input:focus, select:focus, textarea:focus {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 14px;
 }
@@ -547,6 +705,7 @@ input:focus, select:focus, textarea:focus {
   border-radius: 10px;
   padding: 10px 6px;
   text-align: center;
+  min-width: 0;
 }
 
 .stat-val {
@@ -646,11 +805,12 @@ input:focus, select:focus, textarea:focus {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
+  gap: 8px;
 }
 
 .modal-header h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 17px;
 }
 
 .btn-close {
@@ -662,6 +822,7 @@ input:focus, select:focus, textarea:focus {
   height: 34px;
   font-size: 16px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .visual-stage {
@@ -672,7 +833,7 @@ input:focus, select:focus, textarea:focus {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 190px;
+  min-height: 185px;
 }
 
 .visual-stage svg, .visual-stage img, .visual-stage video {
@@ -727,13 +888,14 @@ input:focus, select:focus, textarea:focus {
   font-weight: 600;
   z-index: 60;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  max-width: 90vw;
+  text-align: center;
 }
 
 .hidden {
   display: none !important;
 }
-
-</style>
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -741,7 +903,7 @@ input:focus, select:focus, textarea:focus {
     <header class="top-bar">
       <div class="top-bar-row">
         <div>
-          <span class="badge-bloque" id="badgeBloque">Bloque 0 · Semana 2</span>
+          <span class="badge-bloque" id="badgeBloque">Sin plan cargado</span>
           <h1 class="app-title">Entreno Híbrido</h1>
         </div>
         <div class="header-actions">
@@ -750,16 +912,16 @@ input:focus, select:focus, textarea:focus {
         </div>
       </div>
 
-      <!-- Barra de pauta nutricional del día (PESO_DIETA) -->
+      <!-- Barra de pauta nutricional -->
       <div class="nutrition-bar" id="nutritionBar">
         <div class="nutrition-info">
-          <span class="nutri-kcal" id="nutriKcal">2.200 kcal</span>
-          <span class="nutri-macros" id="nutriMacros">P: 155-165g · G: 65-70g · C: medio</span>
+          <span class="nutri-kcal" id="nutriKcal">Objetivo diario</span>
+          <span class="nutri-macros" id="nutriMacros">Importa un plan .json o registra en modo libre</span>
         </div>
         <select id="nutriDayType" class="nutri-select" aria-label="Tipo de carga nutricional">
-          <option value="media">Carga Media (2.200)</option>
-          <option value="doble">Doble Carga (2.350)</option>
-          <option value="descanso">Descanso (2.050)</option>
+          <option value="media">Día entrenamiento</option>
+          <option value="doble">Día alta carga</option>
+          <option value="descanso">Día descanso</option>
         </select>
       </div>
     </header>
@@ -768,9 +930,11 @@ input:focus, select:focus, textarea:focus {
     <section class="timer-drawer hidden" id="timerDrawer">
       <div class="timer-display" id="timerDisplay">01:30</div>
       <div class="timer-presets">
+        <button type="button" class="btn-chip" data-sec="30">30s</button>
         <button type="button" class="btn-chip" data-sec="60">60s</button>
         <button type="button" class="btn-chip" data-sec="90">90s</button>
         <button type="button" class="btn-chip" data-sec="120">120s</button>
+        <button type="button" class="btn-chip" data-sec="150">150s</button>
         <button type="button" class="btn-chip" data-sec="180">3m</button>
       </div>
       <div class="timer-controls">
@@ -780,85 +944,202 @@ input:focus, select:focus, textarea:focus {
       </div>
     </section>
 
-    <!-- Contenido principal según pestaña -->
     <main class="main-content">
-      <!-- VISTA 1: ENTRENO PROGRAMADO -->
+      <!-- VISTA 1: ENTRENO (RUTINA O LIBRE MANUAL) -->
       <section id="view-entreno" class="view active">
-        <div class="selector-card">
-          <div class="selector-row">
-            <label for="selectSemana">Semana</label>
-            <select id="selectSemana"></select>
+        <div class="mode-switch" role="tablist">
+          <button type="button" class="mode-btn active" id="btnModeRutina" data-mode="rutina">📋 Rutina</button>
+          <button type="button" class="mode-btn" id="btnModeLibre" data-mode="libre">✏️ Libre (Manual)</button>
+        </div>
+
+        <!-- SUBVISTA MODO RUTINA -->
+        <div id="subviewRutina">
+          <div id="emptyPlanCard" class="card hidden">
+            <h2 class="section-title">No hay ninguna rutina cargada</h2>
+            <p class="muted-text">Esta aplicación es 100 % privada: tus planes y registros viven solo en tu móvil. Importa tu archivo <code>.json</code> semanal/quincenal, descarga la plantilla en blanco o entrena directamente en Modo Libre.</p>
+            <div class="export-actions">
+              <label class="btn-primary btn-block file-label">
+                📥 Importar Plan (.json)
+                <input type="file" id="inputImportJsonEmpty" accept=".json,.txt" hidden />
+              </label>
+              <button type="button" class="btn-secondary btn-block" id="btnDownloadTemplateEmpty">📄 Descargar plantilla JSON en blanco</button>
+              <button type="button" class="btn-ghost btn-block" id="btnGoLibreFromEmpty">✏️ Empezar en Modo Libre</button>
+            </div>
           </div>
-          <div class="selector-row">
-            <label for="selectDia">Día / Sesión</label>
-            <select id="selectDia"></select>
+
+          <div id="rutinaActiveWrap">
+            <div class="selector-card">
+              <div class="selector-row">
+                <label for="selectSemana">Semana</label>
+                <select id="selectSemana"></select>
+              </div>
+              <div class="selector-row">
+                <label for="selectDia">Día / Sesión</label>
+                <select id="selectDia"></select>
+              </div>
+              <div class="selector-row">
+                <label for="inputRutinaFecha">Fecha real (editable si entrenas otro día)</label>
+                <input type="date" id="inputRutinaFecha" />
+              </div>
+            </div>
+
+            <details class="biometrics-card">
+              <summary>Biometría matutina (Pulso reposo / Sueño)</summary>
+              <div class="biometrics-grid">
+                <div class="field-group">
+                  <label for="inputFcReposo">FC Reposo (ppm)</label>
+                  <input type="number" id="inputFcReposo" inputmode="numeric" placeholder="ej. 58" />
+                </div>
+                <div class="field-group">
+                  <label for="inputSuenoFatiga">Sueño / Energía (1-10)</label>
+                  <input type="number" id="inputSuenoFatiga" inputmode="numeric" min="1" max="10" placeholder="ej. 8" />
+                </div>
+              </div>
+            </details>
+
+            <div id="sessionContainer" class="session-container"></div>
           </div>
         </div>
 
-        <!-- Biométrica matutina rápida -->
-        <details class="biometrics-card">
-          <summary>Biometría matutina (Amazfit / Sueño)</summary>
-          <div class="biometrics-grid">
-            <div class="field-group">
-              <label for="inputFcReposo">FC Reposo (ppm)</label>
-              <input type="number" id="inputFcReposo" inputmode="numeric" placeholder="ej. 58" />
+        <!-- SUBVISTA MODO LIBRE MANUAL DE PESAS -->
+        <div id="subviewLibrePesas" class="hidden">
+          <div class="card">
+            <h2 class="section-title">Entreno Libre de Pesas</h2>
+            <p class="muted-text">Para días fuera del programa o sesiones personalizadas. Elige cualquier fecha y configura cada ejercicio a tu medida.</p>
+
+            <div class="libre-session-bar">
+              <select id="selectLibreSession" aria-label="Sesión libre guardada"></select>
+              <button type="button" class="btn-secondary btn-sm" id="btnNewLibreSession">+ Nueva</button>
+              <button type="button" class="btn-danger btn-sm" id="btnDelLibreSession" title="Borrar esta sesión">🗑</button>
             </div>
-            <div class="field-group">
-              <label for="inputSuenoFatiga">Sueño / Energía (1-10)</label>
-              <input type="number" id="inputSuenoFatiga" inputmode="numeric" min="1" max="10" placeholder="ej. 8" />
+
+            <div class="biometrics-grid">
+              <div class="field-group">
+                <label for="manualFecha">Fecha (cualquier día)</label>
+                <input type="date" id="manualFecha" />
+              </div>
+              <div class="field-group">
+                <label for="manualTitulo">Nombre de la sesión</label>
+                <input type="text" id="manualTitulo" placeholder="ej. Torso extra / Día fuera" />
+              </div>
+              <div class="field-group">
+                <label for="manualFcReposo">FC Reposo (ppm)</label>
+                <input type="number" id="manualFcReposo" inputmode="numeric" placeholder="opcional" />
+              </div>
+              <div class="field-group">
+                <label for="manualSueno">Sueño / Energía (1-10)</label>
+                <input type="number" id="manualSueno" inputmode="numeric" min="1" max="10" placeholder="opcional" />
+              </div>
             </div>
           </div>
-        </details>
 
-        <!-- Lista de ejercicios o cardio del día -->
-        <div id="sessionContainer" class="session-container"></div>
+          <div id="manualExercisesContainer"></div>
 
-        <!-- Cardio post-pesas / Notas de sesión -->
+          <button type="button" class="btn-primary btn-block" id="btnAddManualEx" style="margin-bottom:12px;">+ Añadir ejercicio</button>
+        </div>
+
+        <!-- CARDIO POST-PESAS (1 O 2 EJERCICIOS, COMÚN A RUTINA Y LIBRE) -->
         <div class="card post-cardio-card" id="postCardioCard">
-          <h3 class="card-subtitle">Cardio post-pesas / Notas del día</h3>
-          <div class="biometrics-grid">
-            <div class="field-group">
-              <label for="postCardioTipo">Modalidad</label>
-              <select id="postCardioTipo">
-                <option value="">Ninguno</option>
-                <option value="Bicicleta estática">Bicicleta estática (Z2)</option>
-                <option value="Remo ergómetro">Remo ergómetro (Z2)</option>
-                <option value="Elíptica">Elíptica (Z2)</option>
-                <option value="Cinta inclinada">Cinta inclinada (5,5 km/h)</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="postCardioMin">Minutos</label>
-              <input type="number" id="postCardioMin" inputmode="numeric" placeholder="15-20" />
-            </div>
-            <div class="field-group">
-              <label for="postCardioFc">FC Media (ppm)</label>
-              <input type="number" id="postCardioFc" inputmode="numeric" placeholder="115-130" />
-            </div>
-            <div class="field-group">
-              <label for="postCardioKcal">Kcal reloj</label>
-              <input type="number" id="postCardioKcal" inputmode="numeric" placeholder="ej. 220" />
+          <h3 class="card-subtitle" id="postCardioTitle">Cardio post-pesas (1 o 2 ejercicios)</h3>
+
+          <div class="cardio-subblock">
+            <div class="cardio-subhead"><span>Cardio 1</span></div>
+            <div class="biometrics-grid">
+              <div class="field-group">
+                <label for="pc1Tipo">Modalidad</label>
+                <select id="pc1Tipo">
+                  <option value="">Ninguno</option>
+                  <option value="Bicicleta estática">Bicicleta estática</option>
+                  <option value="Remo ergómetro">Remo ergómetro</option>
+                  <option value="Elíptica">Elíptica</option>
+                  <option value="Cinta inclinada">Cinta inclinada</option>
+                  <option value="Natación">Natación</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="pc1Min">Minutos</label>
+                <input type="number" id="pc1Min" inputmode="numeric" placeholder="ej. 15" />
+              </div>
+              <div class="field-group">
+                <label for="pc1Dist">Distancia (m / km)</label>
+                <input type="text" id="pc1Dist" placeholder="ej. 3500 m" />
+              </div>
+              <div class="field-group">
+                <label for="pc1Fc">FC Media (ppm)</label>
+                <input type="number" id="pc1Fc" inputmode="numeric" placeholder="ej. 122" />
+              </div>
+              <div class="field-group">
+                <label for="pc1Kcal">Kcal reloj</label>
+                <input type="number" id="pc1Kcal" inputmode="numeric" placeholder="opcional" />
+              </div>
+              <div class="field-group">
+                <label for="pc1Notas">Notas</label>
+                <input type="text" id="pc1Notas" placeholder="Ritmo, dureza, sensaciones..." />
+              </div>
             </div>
           </div>
-          <div class="field-group full-width">
-            <label for="postCardioNotas">Observaciones (rodilla, hombro, sensaciones)</label>
-            <input type="text" id="postCardioNotas" placeholder="Sin molestias, buen ritmo..." />
+
+          <div class="cardio-subblock hidden" id="postCardio2Wrap">
+            <div class="cardio-subhead"><span>Cardio 2</span></div>
+            <div class="biometrics-grid">
+              <div class="field-group">
+                <label for="pc2Tipo">Modalidad</label>
+                <select id="pc2Tipo">
+                  <option value="">Ninguno</option>
+                  <option value="Bicicleta estática">Bicicleta estática</option>
+                  <option value="Remo ergómetro">Remo ergómetro</option>
+                  <option value="Elíptica">Elíptica</option>
+                  <option value="Cinta inclinada">Cinta inclinada</option>
+                  <option value="Natación">Natación</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="pc2Min">Minutos</label>
+                <input type="number" id="pc2Min" inputmode="numeric" placeholder="ej. 15" />
+              </div>
+              <div class="field-group">
+                <label for="pc2Dist">Distancia (m / km)</label>
+                <input type="text" id="pc2Dist" placeholder="ej. 2 km" />
+              </div>
+              <div class="field-group">
+                <label for="pc2Fc">FC Media (ppm)</label>
+                <input type="number" id="pc2Fc" inputmode="numeric" placeholder="ej. 125" />
+              </div>
+              <div class="field-group">
+                <label for="pc2Kcal">Kcal reloj</label>
+                <input type="number" id="pc2Kcal" inputmode="numeric" placeholder="opcional" />
+              </div>
+              <div class="field-group">
+                <label for="pc2Notas">Notas</label>
+                <input type="text" id="pc2Notas" placeholder="Ritmo, dureza, sensaciones..." />
+              </div>
+            </div>
           </div>
+
+          <button type="button" class="btn-secondary btn-sm btn-block" id="btnToggleCardio2" style="margin-top:10px;">+ Añadir 2.º ejercicio de cardio</button>
         </div>
       </section>
 
-      <!-- VISTA 2: SESIÓN LIBRE / SIN FORMATO -->
+      <!-- VISTA 2: ACTIVIDADES LIBRES / CARDIO SUELTO -->
       <section id="view-libre" class="view">
         <div class="card">
-          <h2 class="section-title">Registrar Sesión Libre ("Sin formato")</h2>
-          <p class="muted-text">Para pádel, artes marciales, fútbol, natación extra o cualquier actividad fuera de la rutina de pesas.</p>
+          <h2 class="section-title">Registrar Actividad Libre</h2>
+          <p class="muted-text">Para pádel, artes marciales, fútbol, elíptica, remo, natación o cualquier sesión fuera de pesas. Puedes editar o borrar cualquiera ya guardada.</p>
+
+          <div id="editingBanner" class="editing-banner hidden">
+            <span>Editando sesión existente</span>
+            <button type="button" class="btn-ghost btn-sm" id="btnCancelEditLibre">Cancelar</button>
+          </div>
 
           <form id="formLibre" class="form-libre">
             <div class="quick-tags" id="quickLibreTags">
               <button type="button" class="btn-chip" data-act="Clase de Pádel">🎾 Clase Pádel</button>
               <button type="button" class="btn-chip" data-act="Partido de Pádel">🎾 Partido Pádel</button>
-              <button type="button" class="btn-chip" data-act="Artes Marciales (Jiu-Jitsu)">🥋 Artes Marciales</button>
+              <button type="button" class="btn-chip" data-act="Artes Marciales">🥋 Artes Marciales</button>
               <button type="button" class="btn-chip" data-act="Partido de Fútbol">⚽ Fútbol</button>
+              <button type="button" class="btn-chip" data-act="Elíptica">🏃 Elíptica</button>
               <button type="button" class="btn-chip" data-act="Natación libre (20m)">🏊 Natación</button>
               <button type="button" class="btn-chip" data-act="Remo ergómetro">🚣 Remo</button>
               <button type="button" class="btn-chip" data-act="Bicicleta estática">🚴 Bici</button>
@@ -871,7 +1152,7 @@ input:focus, select:focus, textarea:focus {
               </div>
               <div class="field-group">
                 <label for="libreActividad">Actividad</label>
-                <input type="text" id="libreActividad" placeholder="Ej. Partido de pádel" required />
+                <input type="text" id="libreActividad" placeholder="Ej. Elíptica / Partido de pádel" required />
               </div>
               <div class="field-group">
                 <label for="libreDuracion">Duración (min)</label>
@@ -879,15 +1160,15 @@ input:focus, select:focus, textarea:focus {
               </div>
               <div class="field-group">
                 <label for="libreDistancia">Distancia (m / km)</label>
-                <input type="text" id="libreDistancia" placeholder="ej. 440m o 5km" />
+                <input type="text" id="libreDistancia" placeholder="ej. 500m o 5km" />
               </div>
               <div class="field-group">
                 <label for="libreFc">FC Media (ppm)</label>
                 <input type="number" id="libreFc" inputmode="numeric" placeholder="ej. 125" />
               </div>
               <div class="field-group">
-                <label for="libreKcal">Kcal (Amazfit)</label>
-                <input type="number" id="libreKcal" inputmode="numeric" placeholder="ej. 520" />
+                <label for="libreKcal">Kcal reloj</label>
+                <input type="number" id="libreKcal" inputmode="numeric" placeholder="ej. 450" />
               </div>
               <div class="field-group">
                 <label for="libreRpe">Esfuerzo / RPE (1-10)</label>
@@ -900,16 +1181,16 @@ input:focus, select:focus, textarea:focus {
             </div>
 
             <div class="field-group full-width">
-              <label for="libreNotas">Notas (rodilla en braza, hombro, SWOLF, paladas/min...)</label>
-              <textarea id="libreNotas" rows="2" placeholder="Sensaciones, molestias o detalles técnicos..."></textarea>
+              <label for="libreNotas">Notas (SWOLF, paladas/min, sensaciones, molestias...)</label>
+              <textarea id="libreNotas" rows="2" placeholder="Sensaciones o detalles técnicos..."></textarea>
             </div>
 
-            <button type="submit" class="btn-primary btn-block">Guardar Sesión Libre</button>
+            <button type="submit" class="btn-primary btn-block" id="btnSubmitLibre">Guardar Sesión Libre</button>
           </form>
         </div>
 
         <div class="card">
-          <h3 class="card-subtitle">Sesiones libres registradas (<span id="libreCount">0</span>)</h3>
+          <h3 class="card-subtitle">Actividades registradas (<span id="libreCount">0</span>)</h3>
           <div id="libreList" class="libre-list"></div>
         </div>
       </section>
@@ -918,12 +1199,12 @@ input:focus, select:focus, textarea:focus {
       <section id="view-exportar" class="view">
         <div class="card">
           <h2 class="section-title">Resumen y Exportación</h2>
-          <p class="muted-text">Exporta tu semana al acabar para actualizar tu perfil híbrido, Excel de cargas y pauta nutricional.</p>
+          <p class="muted-text">Exporta tu bloque al acabar para actualizar tu perfil, histórico incremental y dieta.</p>
 
           <div class="stats-grid" id="statsGrid">
             <div class="stat-box">
               <span class="stat-val" id="statTonelaje">0 kg</span>
-              <span class="stat-lbl">Tonelaje semana</span>
+              <span class="stat-lbl">Tonelaje pesas</span>
             </div>
             <div class="stat-box">
               <span class="stat-val" id="statSesiones">0</span>
@@ -943,19 +1224,20 @@ input:focus, select:focus, textarea:focus {
         </div>
 
         <div class="card">
-          <h3 class="card-subtitle">Gestión de Plan y Copias de Seguridad</h3>
+          <h3 class="card-subtitle">Plan (.json) y Copias de Seguridad</h3>
           <div class="export-actions">
-            <button type="button" class="btn-ghost btn-block" id="btnExportJson">💾 Descargar Backup (.json)</button>
-            <label class="btn-ghost btn-block file-label">
-              📥 Importar Plan / Mesociclo (.json)
-              <input type="file" id="inputImportJson" accept=".json" hidden />
+            <label class="btn-primary btn-block file-label">
+              📥 Importar Plan o Backup (.json)
+              <input type="file" id="inputImportJson" accept=".json,.txt" hidden />
             </label>
-            <button type="button" class="btn-danger btn-block" id="btnClearWeek">🗑 Reiniciar datos de la semana actual</button>
+            <button type="button" class="btn-secondary btn-block" id="btnDownloadTemplate">📄 Descargar plantilla JSON en blanco</button>
+            <button type="button" class="btn-ghost btn-block" id="btnShareBackup">📤 Compartir / Guardar Backup (.json)</button>
+            <button type="button" class="btn-danger btn-block" id="btnClearWeek">🗑 Limpiar registros actuales del móvil</button>
           </div>
         </div>
 
         <div class="card">
-          <h3 class="card-subtitle">Vista previa de registros de la semana</h3>
+          <h3 class="card-subtitle">Vista previa de registros</h3>
           <pre id="previewTexto" class="preview-box"></pre>
         </div>
       </section>
@@ -969,7 +1251,7 @@ input:focus, select:focus, textarea:focus {
       </button>
       <button type="button" class="nav-btn" data-view="libre">
         <span class="nav-icon">🎾</span>
-        <span>Sesión Libre</span>
+        <span>Act. Libre</span>
       </button>
       <button type="button" class="nav-btn" data-view="exportar">
         <span class="nav-icon">📊</span>
@@ -989,7 +1271,7 @@ input:focus, select:focus, textarea:focus {
         <div class="visual-stage" id="modalVisual"></div>
         <div class="modal-meta" id="modalMeta"></div>
         <div class="modal-cues">
-          <h4>Claves técnicas y prevención (Rodilla / Hombro)</h4>
+          <h4>Claves técnicas</h4>
           <ul id="modalCuesList"></ul>
         </div>
         <div class="modal-custom-media">
@@ -1003,323 +1285,63 @@ input:focus, select:focus, textarea:focus {
     </div>
   </div>
 
-  <!-- Toast de confirmación -->
   <div class="toast hidden" id="toast"></div>
 
-<script>
-window.PLAN_ENTRENO = {
-  bloqueNombre: "Bloque 0 · Adaptación",
+  <script>
+// Plan por defecto 100 % genérico (sin datos personales)
+window.DEFAULT_PLAN = {
+  schemaVersion: 2,
+  bloqueNombre: "Sin plan cargado",
   nutricion: {
-    media: {
-      label: "Carga Media (2.200 kcal)",
-      kcal: "2.200 kcal",
-      macros: "P: 155–165 g · G: 65–70 g · C: ~220 g"
-    },
-    doble: {
-      label: "Doble Carga (2.350 kcal)",
-      kcal: "2.350 kcal",
-      macros: "P: 155–165 g · G: 65–70 g · C: ~260 g"
-    },
-    descanso: {
-      label: "Descanso (2.050 kcal)",
-      kcal: "2.050 kcal",
-      macros: "P: 155–165 g · G: 65–70 g · C: ~185 g"
-    }
+    media: { label: "Día entrenamiento", kcal: "Objetivo entrenamiento", macros: "Importa tu plan .json para ver macros" },
+    doble: { label: "Día alta carga", kcal: "Objetivo alta carga", macros: "Importa tu plan .json para ver macros" },
+    descanso: { label: "Día descanso", kcal: "Objetivo descanso", macros: "Importa tu plan .json para ver macros" }
+  },
+  semanas: []
+};
+
+window.PLANTILLA_BLANCO = {
+  _guia_uso: {
+    descripcion: "Plantilla en blanco para crear tu propio plan y cargarlo en la app (Importar Plan .json).",
+    como_editar: "Rellena 'bloqueNombre', 'nutricion' y 'semanas'. Puedes dejar las claves '_' o escribir comentarios // y /* ... */.",
+    campos_ejercicio: "id, nombre, musculoPrincipal, patronVisual, series, repsObj, rirObj, descanso (segundos), especial, alternativas, prev, nota, claves"
+  },
+  schemaVersion: 2,
+  bloqueNombre: "Mi Bloque 1",
+  nutricion: {
+    media: { label: "Día entrenamiento", kcal: "2.200 kcal", macros: "P: 150 g · G: 65 g · C: 220 g" },
+    doble: { label: "Día alta carga", kcal: "2.400 kcal", macros: "P: 150 g · G: 65 g · C: 270 g" },
+    descanso: { label: "Día descanso", kcal: "2.000 kcal", macros: "P: 150 g · G: 65 g · C: 170 g" }
+  },
+  _valores_permitidos: {
+    patronVisual: ["empuje_horiz", "tiron_horiz", "empuje_vert", "tiron_vert", "pierna_ext", "pierna_curl", "cadera", "brazos_core"],
+    descanso_seg: [30, 60, 90, 120, 150, 180, 210, 240]
   },
   semanas: [
     {
-      id: "S2",
-      nombre: "Semana 2 (23–29 Nov)",
+      id: "S1",
+      nombre: "Semana 1 (Ejemplo)",
       dias: [
         {
-          id: "lunes_torso_a",
-          nombre: "Lunes — Torso A (Empuje / Tirón)",
+          id: "dia_1",
+          nombre: "Día 1 — Ejemplo Torso",
           tipoNutri: "media",
-          cardioSugerido: "15–20 min Bicicleta estática Z2 (115–130 ppm)",
+          cardioSugerido: "15 min Bici o Elíptica Z2",
           ejercicios: [
             {
-              id: "press_pecho_conv",
-              nombre: "Press pecho máquina convergente (agarre neutro)",
+              id: "ejemplo_empuje",
+              nombre: "Press pecho en máquina",
+              musculoPrincipal: "Pectoral",
+              patronVisual: "empuje_horiz",
               series: 4,
-              repsObj: "10-12",
-              rirObj: "2-3",
+              repsObj: "8-10",
+              rirObj: "1-2",
               descanso: 90,
-              prev: "S1: 70kg x 12, 10, 10 (2.240 kg)",
-              nota: "Codos a ~45° del torso, sin encoger hombros."
-            },
-            {
-              id: "remo_pecho_apoyado",
-              nombre: "Remo en máquina pecho apoyado (agarre neutro)",
-              series: 4,
-              repsObj: "10-12",
-              rirObj: "2-3",
-              descanso: 90,
-              prev: "S1: 80x12, 90x10, 90x10 (2.760 kg)",
-              nota: "Retrae escápulas al tirar; pecho pegado al apoyo."
-            },
-            {
-              id: "press_inclinado_manc",
-              nombre: "Press inclinado mancuernas (30°, agarre neutro)",
-              series: 3,
-              repsObj: "10-12",
-              rirObj: "2-3",
-              descanso: 90,
-              prev: "S1: 40x10, 44x10, 48x10 (peso comb.)",
-              nota: "Banco a 30°; plano escapular para proteger hombro izq."
-            },
-            {
-              id: "jalon_neutro",
-              nombre: "Jalón al pecho agarre neutro estrecho (triángulo)",
-              series: 3,
-              repsObj: "10-12",
-              rirObj: "2-3",
-              descanso: 90,
-              prev: "S1: 50x10, 60x10, 60x10 (1.700 kg)",
-              nota: "Lleva el triángulo hacia la parte alta del pecho sin balanceo."
-            },
-            {
-              id: "face_pull",
-              nombre: "Face pull en polea alta con cuerda",
-              series: 3,
-              repsObj: "15",
-              rirObj: "3",
-              descanso: 60,
-              prev: "S1: 15x15, 20x15, 25x15 (900 kg)",
-              nota: "Tira hacia la frente separando las manos (rotación externa)."
-            },
-            {
-              id: "elev_laterales_polea",
-              nombre: "Elevaciones laterales en polea baja",
-              series: 2,
-              repsObj: "12-15",
-              rirObj: "2-3",
-              descanso: 60,
-              prev: "S1: 5kg x 3x12 (180 kg)",
-              nota: "Brazo ligeramente adelantado (30°), sin rotación interna."
-            }
-          ]
-        },
-        {
-          id: "miercoles_pierna_brazos",
-          nombre: "Miércoles — Pierna (Cad. Abierta) + Brazos",
-          tipoNutri: "media",
-          cardioSugerido: "15 min Remo Z2 (20–24 spm, 120–132 ppm) o Bici Z2",
-          ejercicios: [
-            {
-              id: "curl_femoral",
-              nombre: "Curl femoral sentado en máquina",
-              series: 4,
-              repsObj: "12-15",
-              rirObj: "2-3",
-              descanso: 90,
-              prev: "S1: 30kg x 12, 10, 10 (960 kg)",
-              nota: "Cadena abierta segura para rodilla izq. Controla la vuelta."
-            },
-            {
-              id: "ext_cuadriceps",
-              nombre: "Extensión de cuádriceps en máquina",
-              series: 4,
-              repsObj: "12-15",
-              rirObj: "2-3",
-              descanso: 90,
-              prev: "S1: 50kg x 3x12 (1.800 kg)",
-              nota: "Controla los últimos 10° de extensión si molesta rodilla izq."
-            },
-            {
-              id: "hip_thrust",
-              nombre: "Hip thrust en máquina o puente de glúteo",
-              series: 3,
-              repsObj: "10-12",
-              rirObj: "3",
-              descanso: 90,
-              prev: "S1: 30kg x 3x10 (900 kg)",
-              nota: "Tibias verticales arriba para no cargar la rodilla."
-            },
-            {
-              id: "hiperextensiones_45",
-              nombre: "Hiperextensiones 45° (glúteo/isquio)",
-              series: 3,
-              repsObj: "12-15",
-              rirObj: "3",
-              descanso: 60,
-              prev: "S1: 12kg x 3x10 (360 kg)",
-              nota: "Bisagra de cadera; sube apretando glúteo sin hiperextender lumbar."
-            },
-            {
-              id: "curl_biceps_inclinado",
-              nombre: "Curl bíceps banco inclinado (agarre neutro)",
-              series: 3,
-              repsObj: "10-12",
-              rirObj: "2-3",
-              descanso: 60,
-              prev: "S1: 25x10, 30x10, 35x9 (rozó fallo)",
-              nota: "En S2 mantén RIR 2-3 sin llegar al fallo en la última serie."
-            },
-            {
-              id: "ext_triceps_cuerda",
-              nombre: "Extensión tríceps en polea con cuerda",
-              series: 3,
-              repsObj: "12-15",
-              rirObj: "2-3",
-              descanso: 60,
-              prev: "S1: 25kg x 12, 12, 10 (850 kg)",
-              nota: "Codos pegados al costado; abre la cuerda abajo."
-            },
-            {
-              id: "crunch_maquina",
-              nombre: "Crunch abdominal en máquina sentado",
-              series: 2,
-              repsObj: "12-15",
-              rirObj: "2-3",
-              descanso: 60,
-              prev: "S1: 30kg x 3x15 (1.350 kg)",
-              nota: "Flexiona columna dorsal exhalando, sin tirar de cuello."
-            }
-          ]
-        },
-        {
-          id: "jueves_torso_b",
-          nombre: "Jueves Mañana (Opcional) — Torso B",
-          tipoNutri: "doble",
-          cardioSugerido: "Tarde: 1h AAMM + 15-20m Remo (20-24 spm) + 15-20m Natación",
-          ejercicios: [
-            {
-              id: "jalon_ancho",
-              nombre: "Jalón al pecho agarre ancho (prono o neutro)",
-              series: 4,
-              repsObj: "10-12",
-              rirObj: "2-3",
-              descanso: 90,
-              prev: "Sin registro previo (opcional)",
-              nota: "No sobrecargar lumbar antes de AAMM de la tarde."
-            },
-            {
-              id: "press_vertical_conv",
-              nombre: "Press vertical máquina convergente (o mancuernas)",
-              series: 3,
-              repsObj: "10-12",
-              rirObj: "2-3",
-              descanso: 90,
-              prev: "Sin registro previo",
-              nota: "Agarre neutro y plano escapular para hombro izq."
-            },
-            {
-              id: "remo_polea_baja",
-              nombre: "Remo en polea baja sentado (agarre neutro)",
-              series: 3,
-              repsObj: "12-15",
-              rirObj: "2-3",
-              descanso: 75,
-              prev: "Sin registro previo",
-              nota: "Espalda neutra, sin tirones lumbares."
-            },
-            {
-              id: "pec_deck",
-              nombre: "Aperturas en máquina (Pec Deck)",
-              series: 3,
-              repsObj: "12-15",
-              rirObj: "2-3",
-              descanso: 60,
-              prev: "Sin registro previo",
-              nota: "No llevar brazos por detrás del plano del hombro."
-            },
-            {
-              id: "pajaros_maquina",
-              nombre: "Pájaros en máquina o polea (deltoide posterior)",
-              series: 3,
-              repsObj: "15",
-              rirObj: "2-3",
-              descanso: 60,
-              prev: "Sin registro previo",
-              nota: "Movimiento controlado sin encoger trapecio."
-            },
-            {
-              id: "rotacion_externa",
-              nombre: "Rotación externa de hombro con polea o banda",
-              series: 2,
-              repsObj: "15 / lado",
-              rirObj: "3",
-              descanso: 45,
-              prev: "Preventivo manguito rotador",
-              nota: "Codo pegado al costado (con toalla doblada si ayuda)."
-            }
-          ]
-        },
-        {
-          id: "fin_de_semana_opcional",
-          nombre: "Sáb / Dom (Opcional) — Apoyo Estructural",
-          tipoNutri: "media",
-          cardioSugerido: "15–20 min Elíptica Z2 (115–130 ppm)",
-          ejercicios: [
-            {
-              id: "abductores_maq",
-              nombre: "Abductores en máquina",
-              series: 3,
-              repsObj: "15",
-              rirObj: "3",
-              descanso: 60,
-              prev: "Estabilidad de cadera",
-              nota: "Controla la vuelta sin golpear placas."
-            },
-            {
-              id: "aductores_maq",
-              nombre: "Aductores en máquina",
-              series: 3,
-              repsObj: "15",
-              rirObj: "3",
-              descanso: 60,
-              prev: "Salud pélvica/rodilla",
-              nota: "Rango cómodo sin tirones."
-            },
-            {
-              id: "gemelo_sentado",
-              nombre: "Elevación de talones sentado en máquina",
-              series: 3,
-              repsObj: "15",
-              rirObj: "2-3",
-              descanso: 60,
-              prev: "Sóleo / tobillo",
-              nota: "Pausa de 1s abajo y arriba."
-            },
-            {
-              id: "remo_mancuerna_1m",
-              nombre: "Remo a una mano con mancuerna en banco",
-              series: 3,
-              repsObj: "10-12 / lado",
-              rirObj: "3",
-              descanso: 60,
-              prev: "Unilateral espalda",
-              nota: "Apoyo estable en banco, sin rotar tronco."
-            },
-            {
-              id: "floor_press",
-              nombre: "Floor Press con mancuernas (agarre neutro)",
-              series: 3,
-              repsObj: "10-12",
-              rirObj: "3",
-              descanso: 75,
-              prev: "Empuje seguro hombro",
-              nota: "El suelo limita la bajada y protege el manguito."
-            },
-            {
-              id: "curl_martillo",
-              nombre: "Curl martillo mancuernas",
-              series: 2,
-              repsObj: "12",
-              rirObj: "2-3",
-              descanso: 60,
-              prev: "Braquial/antebrazo",
-              nota: "Codos fijos, sin balanceo."
-            },
-            {
-              id: "press_frances_manc",
-              nombre: "Press francés mancuernas (agarre neutro)",
-              series: 2,
-              repsObj: "12",
-              rirObj: "2-3",
-              descanso: 60,
-              prev: "Tríceps",
-              nota: "Bajada controlada junto a las sienes."
+              especial: "Última serie con Drop-set pausa-descanso",
+              alternativas: ["Floor press con mancuernas"],
+              prev: "Referencia previa: 50 kg x 10",
+              nota: "Codos a ~45° del tronco.",
+              claves: ["Escápulas firmes en el respaldo.", "Controla la bajada 2 s."]
             }
           ]
         }
@@ -1328,10 +1350,27 @@ window.PLAN_ENTRENO = {
   ]
 };
 
-</script>
-<script>
+window.MUSCULOS_PRINCIPALES = [
+  "Pectoral",
+  "Dorsal / Espalda",
+  "Hombro (Deltoide ant./med.)",
+  "Deltoide posterior / Manguito",
+  "Cuádriceps",
+  "Isquiosurales",
+  "Glúteo",
+  "Aductores / Abductores",
+  "Gemelo",
+  "Bíceps",
+  "Tríceps",
+  "Antebrazo",
+  "Core / Abdomen",
+  "Fullbody / Otro"
+];
+
+window.DESCANSOS_OPCIONES = [30, 60, 90, 120, 150, 180, 210, 240];
+  </script>
+  <script>
 window.EJERCICIOS_VISUAL = {
-  // Generador de diagramas SVG animados offline por patrón de movimiento
   _svgTemplate(tipo, etiqueta) {
     const estilos = `
       <style>
@@ -1349,7 +1388,6 @@ window.EJERCICIOS_VISUAL = {
         .anim-hip { animation: hipUp 2.4s ease-in-out infinite; }
       </style>
     `;
-
     const formas = {
       empuje_horiz: `
         <svg viewBox="0 0 240 160" width="240" height="160">
@@ -1453,223 +1491,23 @@ window.EJERCICIOS_VISUAL = {
     return formas[tipo] || formas.empuje_horiz;
   },
 
-  obtener(id) {
-    const mapa = {
-      press_pecho_conv: {
-        patron: "empuje_horiz",
-        etiqueta: "Empuje horizontal · Agarre neutro",
-        musculos: ["Pectoral", "Tríceps", "Deltoide anterior"],
-        claves: [
-          "Asiento ajustado para que los agarres queden a la altura de la línea media del pecho.",
-          "Agarre neutro y codos a ~45° del torso (protege el manguito rotador del hombro izquierdo).",
-          "Controla la bajada 2 s y empuja sin despegar las escápulas del respaldo."
-        ]
-      },
-      remo_pecho_apoyado: {
-        patron: "tiron_horiz",
-        etiqueta: "Tirón horizontal · Pecho apoyado",
-        musculos: ["Dorsal ancho", "Romboides", "Trapecio medio"],
-        claves: [
-          "Pecho firme contra la almohadilla para no cargar la zona lumbar.",
-          "Inicia el tirón juntando escápulas y llevando los codos hacia atrás.",
-          "Agarre neutro para minimizar tensión en hombro izquierdo."
-        ]
-      },
-      press_inclinado_manc: {
-        patron: "empuje_vert",
-        etiqueta: "Inclinado 30° · Plano escapular",
-        musculos: ["Pectoral superior", "Deltoide anterior", "Tríceps"],
-        claves: [
-          "Banco a 30° (no 45°) y mancuernas con agarre neutro o ligeramente diagonal.",
-          "Codos ligeramente adelantados respecto al tronco (plano escapular ~30°).",
-          "No bajes las mancuernas por debajo de la línea cómoda del hombro izquierdo."
-        ]
-      },
-      jalon_neutro: {
-        patron: "tiron_vert",
-        etiqueta: "Tirón vertical · Agarre neutro estrecho",
-        musculos: ["Dorsal ancho", "Bíceps", "Redondo mayor"],
-        claves: [
-          "Inclina el torso apenas 10–15° hacia atrás y lleva el triángulo al pecho alto.",
-          "Evita encoger los hombros hacia las orejas al subir."
-        ]
-      },
-      face_pull: {
-        patron: "tiron_horiz",
-        etiqueta: "Salud hombro · Rotación externa",
-        musculos: ["Deltoide posterior", "Manguito rotador", "Trapecio medio"],
-        claves: [
-          "Polea a la altura de la frente/ojos; tira separando los extremos de la cuerda.",
-          "Termina en posición de 'doble bíceps' con pulgares hacia atrás (rotación externa)."
-        ]
-      },
-      elev_laterales_polea: {
-        patron: "brazos_core",
-        etiqueta: "Deltoide medio · Polea baja",
-        musculos: ["Deltoide lateral"],
-        claves: [
-          "Polea baja cruzada por delante o detrás; eleva en plano escapular (~30° adelante).",
-          "Prohibido girar el pulgar hacia abajo (sin rotación interna) para cuidar el supraespinoso."
-        ]
-      },
-      curl_femoral: {
-        patron: "pierna_curl",
-        etiqueta: "Cadena abierta · Isquiosurales",
-        musculos: ["Isquiosurales"],
-        claves: [
-          "Alinea el eje de la máquina con la articulación de tu rodilla.",
-          "Cadena cinética abierta 100 % segura para tu rodilla izquierda; controla 2 s la extensión."
-        ]
-      },
-      ext_cuadriceps: {
-        patron: "pierna_ext",
-        etiqueta: "Cadena abierta · Cuádriceps",
-        musculos: ["Cuádriceps"],
-        claves: [
-          "Ajusta el rodillo justo encima del empeine/tobillo.",
-          "Si notas molestia en los últimos 10° arriba en rodilla izquierda, detén la subida justo antes del bloqueo."
-        ]
-      },
-      hip_thrust: {
-        patron: "cadera",
-        etiqueta: "Extensión cadera · Tibias verticales",
-        musculos: ["Glúteo mayor", "Isquiosurales"],
-        claves: [
-          "Coloca los pies de forma que las tibias queden verticales (90°) en la parte alta.",
-          "Evita que las rodillas se cierren hacia dentro y mantén mirada al frente."
-        ]
-      },
-      hiperextensiones_45: {
-        patron: "cadera",
-        etiqueta: "Bisagra de cadera · 45°",
-        musculos: ["Glúteo", "Isquiosurales", "Erectores"],
-        claves: [
-          "Almohadilla debajo de la cadera para permitir flexión desde la cadera, no desde la lumbar.",
-          "Sube apretando glúteo hasta quedar en línea recta (sin arquear atrás)."
-        ]
-      },
-      curl_biceps_inclinado: {
-        patron: "brazos_core",
-        etiqueta: "Bíceps banco inclinado · Neutro",
-        musculos: ["Bíceps braquial", "Braquial"],
-        claves: [
-          "Codos fijos apuntando al suelo; sube sin adelantar los hombros.",
-          "En Semana 2 quédate en RIR 2–3 (sin ir al fallo)."
-        ]
-      },
-      ext_triceps_cuerda: {
-        patron: "brazos_core",
-        etiqueta: "Tríceps polea alta · Cuerda",
-        musculos: ["Tríceps braquial"],
-        claves: [
-          "Codos pegados a los costados durante todo el recorrido.",
-          "Separa la cuerda abajo extendiendo el codo por completo."
-        ]
-      },
-      crunch_maquina: {
-        patron: "cadera",
-        etiqueta: "Core · Crunch sentado",
-        musculos: ["Recto abdominal"],
-        claves: [
-          "Sustituye al Pallof press. Exhala fuerte al flexionar el tronco hacia las rodillas.",
-          "Evita tirar con los brazos o el cuello."
-        ]
-      },
-      jalon_ancho: {
-        patron: "tiron_vert",
-        etiqueta: "Jalón ancho · Torso B",
-        musculos: ["Dorsal ancho", "Redondo mayor"],
-        claves: ["Tira hacia la clavícula abriendo el pecho, sin balanceo lumbar."]
-      },
-      press_vertical_conv: {
-        patron: "empuje_vert",
-        etiqueta: "Press vertical · Neutro",
-        musculos: ["Deltoide anterior/medio", "Tríceps"],
-        claves: ["Agarre neutro en máquina convergente; no bloquees con agresividad arriba."]
-      },
-      remo_polea_baja: {
-        patron: "tiron_horiz",
-        etiqueta: "Remo polea baja · Neutro",
-        musculos: ["Dorsal", "Espalda media"],
-        claves: ["Torso erguido; evita flexionar/extender la zona lumbar."]
-      },
-      pec_deck: {
-        patron: "empuje_horiz",
-        etiqueta: "Aperturas Pec Deck",
-        musculos: ["Pectoral mayor"],
-        claves: ["No dejes que los codos pasen por detrás de la línea de los hombros al abrir."]
-      },
-      pajaros_maquina: {
-        patron: "tiron_horiz",
-        etiqueta: "Deltoide posterior",
-        musculos: ["Deltoide posterior", "Trapecio medio"],
-        claves: ["Empuja hacia atrás en arco amplio sin encoger los hombros."]
-      },
-      rotacion_externa: {
-        patron: "brazos_core",
-        etiqueta: "Preventivo manguito rotador",
-        musculos: ["Infraespinoso", "Redondo menor"],
-        claves: ["Codo pegado al costado a 90°; giro lento y controlado sin peso excesivo."]
-      },
-      abductores_maq: {
-        patron: "pierna_ext",
-        etiqueta: "Abductores · Estabilidad cadera",
-        musculos: ["Glúteo medio"],
-        claves: ["Espalda apoyada, movimiento controlado sin rebotes."]
-      },
-      aductores_maq: {
-        patron: "pierna_curl",
-        etiqueta: "Aductores · Control pélvico",
-        musculos: ["Aductores"],
-        claves: ["Rango cómodo y controlado."]
-      },
-      gemelo_sentado: {
-        patron: "pierna_ext",
-        etiqueta: "Sóleo sentado",
-        musculos: ["Sóleo"],
-        claves: ["Pausa de 1 segundo en estiramiento máximo abajo y 1 segundo arriba."]
-      },
-      remo_mancuerna_1m: {
-        patron: "tiron_horiz",
-        etiqueta: "Remo unilateral mancuerna",
-        musculos: ["Dorsal ancho"],
-        claves: ["Lleva la mancuerna hacia la cadera, no hacia el pecho, sin girar el tronco."]
-      },
-      floor_press: {
-        patron: "empuje_horiz",
-        etiqueta: "Floor press neutro",
-        musculos: ["Pectoral", "Tríceps"],
-        claves: ["Los tríceps tocan el suelo suavemente en cada rep; protege el hombro izquierdo."]
-      },
-      curl_martillo: {
-        patron: "brazos_core",
-        etiqueta: "Curl martillo neutro",
-        musculos: ["Braquiorradial", "Braquial", "Bíceps"],
-        claves: ["Agarre neutro todo el recorrido, codos pegados."]
-      },
-      press_frances_manc: {
-        patron: "brazos_core",
-        etiqueta: "Press francés mancuernas",
-        musculos: ["Tríceps"],
-        claves: ["Agarre neutro, baja las mancuernas junto a las orejas sin abrir los codos."]
-      }
-    };
-    const info = mapa[id] || {
-      patron: "empuje_horiz",
-      etiqueta: "Técnica general",
-      musculos: ["General"],
-      claves: ["Ejecución controlada respetando RIR 2–3 y sin molestias articulares."]
-    };
+  obtener(ex) {
+    const patron = (ex && ex.patronVisual) || "empuje_horiz";
+    const musculo = (ex && ex.musculoPrincipal) || "General";
+    const claves = (ex && Array.isArray(ex.claves) && ex.claves.length)
+      ? ex.claves
+      : ["Mantén técnica controlada respetando el RIR objetivo y sin molestias articulares."];
     return {
-      ...info,
-      svg: this._svgTemplate(info.patron, info.etiqueta)
+      patron,
+      musculo,
+      claves,
+      svg: this._svgTemplate(patron, musculo)
     };
   }
 };
-
-</script>
-<script>
-// Generador ligero de archivos .xlsx (OOXML) 100% offline sin dependencias externas
+  </script>
+  <script>
+// Generador ligero de archivos .xlsx (OOXML) 100 % offline sin dependencias externas
 window.XlsxWriter = (function () {
   const CRC_TABLE = (() => {
     const t = new Uint32Array(256);
@@ -1860,13 +1698,17 @@ window.XlsxWriter = (function () {
 
   return { createWorkbookBlob };
 })();
-
-</script>
-<script>
+  </script>
+  <script>
 (function () {
-  const STORAGE_KEY = "entreno_hibrido_state_v1";
+  const STORAGE_KEY = "entreno_hibrido_state_v2";
+  const LEGACY_STATE_KEY = "entreno_hibrido_state_v1";
+  const PLAN_KEY = "entreno_custom_plan_v2";
+  const LEGACY_PLAN_KEY = "entreno_custom_plan_v1";
   const CUSTOM_MEDIA_KEY = "entreno_custom_media_v1";
   const memStorage = {};
+
+  const $ = (id) => document.getElementById(id);
 
   function safeGet(key) {
     try {
@@ -1883,53 +1725,136 @@ window.XlsxWriter = (function () {
     } catch (_) {}
   }
 
-  let plan = loadPlan();
-  let state = loadState();
-  let customMedia = loadCustomMedia();
+  function escHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
-  // Cronómetro
-  let timerSeconds = 90;
-  let timerRemaining = 90;
-  let timerInterval = null;
-  let activeModalExId = null;
+  // Elimina comentarios // y /* ... */ respetando cadenas entre comillas dobles
+  function stripJsonComments(raw) {
+    let out = "";
+    let inStr = false;
+    let esc = false;
+    let lineCom = false;
+    let blockCom = false;
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      const next = raw[i + 1];
+      if (lineCom) {
+        if (ch === "\n" || ch === "\r") {
+          lineCom = false;
+          out += ch;
+        }
+        continue;
+      }
+      if (blockCom) {
+        if (ch === "*" && next === "/") {
+          blockCom = false;
+          i++;
+        }
+        continue;
+      }
+      if (inStr) {
+        out += ch;
+        if (esc) {
+          esc = false;
+        } else if (ch === "\\") {
+          esc = true;
+        } else if (ch === '"') {
+          inStr = false;
+        }
+        continue;
+      }
+      if (ch === '"') {
+        inStr = true;
+        out += ch;
+      } else if (ch === "/" && next === "/") {
+        lineCom = true;
+        i++;
+      } else if (ch === "/" && next === "*") {
+        blockCom = true;
+        i++;
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
 
-  // Elementos DOM
-  const $ = (id) => document.getElementById(id);
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function emptyCardio() {
+    return { tipo: "", min: "", dist: "", fc: "", kcal: "", notas: "" };
+  }
+
+  function normalizeCardioArray(pc) {
+    if (Array.isArray(pc)) {
+      return [
+        { ...emptyCardio(), ...(pc[0] || {}) },
+        { ...emptyCardio(), ...(pc[1] || {}) }
+      ];
+    }
+    if (pc && typeof pc === "object") {
+      return [{ ...emptyCardio(), ...pc }, emptyCardio()];
+    }
+    return [emptyCardio(), emptyCardio()];
+  }
 
   function loadPlan() {
     try {
-      const savedPlan = safeGet("entreno_custom_plan_v1");
-      if (savedPlan) return JSON.parse(savedPlan);
+      const raw = safeGet(PLAN_KEY) || safeGet(LEGACY_PLAN_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && Array.isArray(p.semanas)) return p;
+      }
     } catch (_) {}
-    return window.PLAN_ENTRENO;
+    return window.DEFAULT_PLAN;
   }
 
   function loadState() {
     const def = {
-      selectedSemana: plan.semanas[0]?.id || "S2",
-      selectedDia: plan.semanas[0]?.dias[0]?.id || "lunes_torso_a",
-      registros: {},     // { [semanaId_diaId]: { fcReposo, sueno, ejercicios: { [exId]: { series: [{peso,reps,done}], rirReal, obs } }, postCardio: {} } }
-      sesionesLibres: [] // [{ id, fecha, actividad, duracion, distancia, fc, kcal, rpe, fcReposo, notas }]
+      mode: "rutina", // "rutina" | "libre"
+      selectedSemana: plan.semanas[0]?.id || "",
+      selectedDia: plan.semanas[0]?.dias[0]?.id || "",
+      registros: {},
+      sesionesPesasLibres: [], // [{ id, fecha, titulo, fcReposo, sueno, ejercicios: [], postCardio: [c1, c2] }]
+      selectedLibreSessionId: "",
+      sesionesLibres: [] // Actividades libres sueltas (pádel, AAMM, elíptica, etc.)
     };
     try {
-      const raw = safeGet(STORAGE_KEY);
+      const raw = safeGet(STORAGE_KEY) || safeGet(LEGACY_STATE_KEY);
       if (!raw) return def;
-      return { ...def, ...JSON.parse(raw) };
+      const parsed = JSON.parse(raw);
+      return { ...def, ...parsed };
     } catch (_) {
       return def;
     }
   }
 
-  function saveState() {
-    safeSet(STORAGE_KEY, JSON.stringify(state));
-  }
-
-  function loadCustomMedia() {
+  let plan = loadPlan();
+  let state = loadState();
+  let customMedia = (() => {
     try {
       return JSON.parse(safeGet(CUSTOM_MEDIA_KEY) || "{}");
     } catch (_) {
       return {};
     }
+  })();
+
+  let timerSeconds = 90;
+  let timerRemaining = 90;
+  let timerInterval = null;
+  let activeModalExObj = null;
+  let editingLibreId = null;
+
+  function saveState() {
+    safeSet(STORAGE_KEY, JSON.stringify(state));
   }
 
   function saveCustomMedia() {
@@ -1948,31 +1873,79 @@ window.XlsxWriter = (function () {
     t._tid = setTimeout(() => t.classList.add("hidden"), 2500);
   }
 
+  function hasLoadedPlan() {
+    return Array.isArray(plan.semanas) && plan.semanas.length > 0;
+  }
+
   function getCurrentSemana() {
+    if (!hasLoadedPlan()) return null;
     return plan.semanas.find((s) => s.id === state.selectedSemana) || plan.semanas[0];
   }
 
   function getCurrentDia() {
     const sem = getCurrentSemana();
+    if (!sem || !Array.isArray(sem.dias) || !sem.dias.length) return null;
     return sem.dias.find((d) => d.id === state.selectedDia) || sem.dias[0];
   }
 
-  function getSessionKey() {
-    return `${state.selectedSemana}__${state.selectedDia}`;
-  }
-
-  function ensureSessionRecord() {
-    const key = getSessionKey();
+  function ensureRoutineRecord() {
+    const sem = getCurrentSemana();
+    const dia = getCurrentDia();
+    if (!sem || !dia) return null;
+    const key = `${sem.id}__${dia.id}`;
     if (!state.registros[key]) {
       state.registros[key] = {
-        fecha: new Date().toISOString().slice(0, 10),
+        fecha: todayStr(),
         fcReposo: "",
         sueno: "",
         ejercicios: {},
-        postCardio: { tipo: "", min: "", fc: "", kcal: "", notas: "" }
+        postCardio: [emptyCardio(), emptyCardio()]
       };
     }
-    return state.registros[key];
+    const rec = state.registros[key];
+    if (!rec.fecha) rec.fecha = todayStr();
+    rec.postCardio = normalizeCardioArray(rec.postCardio);
+    return rec;
+  }
+
+  function createManualSession(fecha) {
+    return {
+      id: "lp_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      fecha: fecha || todayStr(),
+      titulo: "Sesión fuera de rutina",
+      fcReposo: "",
+      sueno: "",
+      ejercicios: [],
+      postCardio: [emptyCardio(), emptyCardio()]
+    };
+  }
+
+  function ensureActiveLibreSession() {
+    if (!state.sesionesPesasLibres.length) {
+      const s = createManualSession(todayStr());
+      state.sesionesPesasLibres.push(s);
+      state.selectedLibreSessionId = s.id;
+      saveState();
+    }
+    let found = state.sesionesPesasLibres.find((s) => s.id === state.selectedLibreSessionId);
+    if (!found) {
+      found = state.sesionesPesasLibres[0];
+      state.selectedLibreSessionId = found.id;
+    }
+    found.postCardio = normalizeCardioArray(found.postCardio);
+    return found;
+  }
+
+  function getActivePostCardioOwner() {
+    return state.mode === "libre" ? ensureActiveLibreSession() : ensureRoutineRecord();
+  }
+
+  function calcExTonelaje(series) {
+    return (series || []).reduce((sum, s) => {
+      const p = parseFloat(s.peso);
+      const r = parseFloat(s.reps);
+      return sum + (Number.isFinite(p) && Number.isFinite(r) ? p * r : 0);
+    }, 0);
   }
 
   // Navegación inferior
@@ -1987,21 +1960,62 @@ window.XlsxWriter = (function () {
     });
   });
 
+  // Cambio de modo Rutina / Libre en Entreno
+  function setEntrenoMode(mode) {
+    state.mode = mode === "libre" ? "libre" : "rutina";
+    saveState();
+    $("btnModeRutina").classList.toggle("active", state.mode === "rutina");
+    $("btnModeLibre").classList.toggle("active", state.mode === "libre");
+    $("subviewRutina").classList.toggle("hidden", state.mode !== "rutina");
+    $("subviewLibrePesas").classList.toggle("hidden", state.mode !== "libre");
+    renderEntrenoView();
+  }
+
+  $("btnModeRutina").addEventListener("click", () => setEntrenoMode("rutina"));
+  $("btnModeLibre").addEventListener("click", () => setEntrenoMode("libre"));
+  $("btnGoLibreFromEmpty").addEventListener("click", () => setEntrenoMode("libre"));
+
+  // Nutrición
+  function updateNutritionBar(tipo) {
+    const nut = plan.nutricion || window.DEFAULT_PLAN.nutricion;
+    const info = nut[tipo] || nut.media || window.DEFAULT_PLAN.nutricion.media;
+    $("nutriKcal").textContent = info.kcal || "Objetivo";
+    $("nutriMacros").textContent = info.macros || "";
+    const sel = $("nutriDayType");
+    sel.options[0].textContent = nut.media?.label || "Día entrenamiento";
+    sel.options[1].textContent = nut.doble?.label || "Día alta carga";
+    sel.options[2].textContent = nut.descanso?.label || "Día descanso";
+    sel.value = tipo in nut ? tipo : "media";
+  }
+
+  $("nutriDayType").addEventListener("change", (e) => {
+    updateNutritionBar(e.target.value);
+  });
+
   // Selectores Semana / Día
   function populateSelectors() {
-    const selSem = $("selectSemana");
-    selSem.innerHTML = plan.semanas.map((s) => `<option value="${s.id}">${s.nombre}</option>`).join("");
-    selSem.value = getCurrentSemana().id;
-
-    const selDia = $("selectDia");
+    if (!hasLoadedPlan()) return;
     const sem = getCurrentSemana();
-    selDia.innerHTML = sem.dias.map((d) => `<option value="${d.id}">${d.nombre}</option>`).join("");
-    selDia.value = getCurrentDia().id;
+    state.selectedSemana = sem.id;
+    const selSem = $("selectSemana");
+    selSem.innerHTML = plan.semanas
+      .map((s) => `<option value="${escHtml(s.id)}">${escHtml(s.nombre)}</option>`)
+      .join("");
+    selSem.value = sem.id;
+
+    const dia = getCurrentDia();
+    state.selectedDia = dia ? dia.id : "";
+    const selDia = $("selectDia");
+    selDia.innerHTML = (sem.dias || [])
+      .map((d) => `<option value="${escHtml(d.id)}">${escHtml(d.nombre)}</option>`)
+      .join("");
+    if (dia) selDia.value = dia.id;
   }
 
   $("selectSemana").addEventListener("change", (e) => {
     state.selectedSemana = e.target.value;
-    state.selectedDia = getCurrentSemana().dias[0].id;
+    const sem = getCurrentSemana();
+    state.selectedDia = sem?.dias[0]?.id || "";
     saveState();
     populateSelectors();
     renderEntrenoView();
@@ -2013,122 +2027,166 @@ window.XlsxWriter = (function () {
     renderEntrenoView();
   });
 
-  // Nutrición
-  function updateNutritionBar(tipo) {
-    const info = plan.nutricion[tipo] || plan.nutricion.media;
-    $("nutriKcal").textContent = info.kcal;
-    $("nutriMacros").textContent = info.macros;
-    $("nutriDayType").value = tipo;
+  // Render principal vista Entreno
+  function renderEntrenoView() {
+    $("btnModeRutina").classList.toggle("active", state.mode === "rutina");
+    $("btnModeLibre").classList.toggle("active", state.mode === "libre");
+    $("subviewRutina").classList.toggle("hidden", state.mode !== "rutina");
+    $("subviewLibrePesas").classList.toggle("hidden", state.mode !== "libre");
+
+    if (state.mode === "rutina") {
+      const loaded = hasLoadedPlan();
+      $("emptyPlanCard").classList.toggle("hidden", loaded);
+      $("rutinaActiveWrap").classList.toggle("hidden", !loaded);
+      $("postCardioCard").classList.toggle("hidden", !loaded);
+
+      if (!loaded) {
+        $("badgeBloque").textContent = plan.bloqueNombre || "Sin plan cargado";
+        updateNutritionBar("media");
+        return;
+      }
+
+      const sem = getCurrentSemana();
+      const dia = getCurrentDia();
+      $("badgeBloque").textContent = `${plan.bloqueNombre || "Plan"} · ${sem.id}`;
+      updateNutritionBar(dia.tipoNutri || "media");
+
+      const rec = ensureRoutineRecord();
+      $("inputRutinaFecha").value = rec.fecha || todayStr();
+      $("inputFcReposo").value = rec.fcReposo || "";
+      $("inputSuenoFatiga").value = rec.sueno || "";
+
+      renderRoutineExercises(dia, rec);
+      renderPostCardio(rec, dia.cardioSugerido ? `Cardio post-pesas (${dia.cardioSugerido})` : "Cardio post-pesas (1 o 2 ejercicios)");
+    } else {
+      $("badgeBloque").textContent = "Modo Libre · Pesas";
+      $("postCardioCard").classList.remove("hidden");
+      updateNutritionBar($("nutriDayType").value || "media");
+      const ses = ensureActiveLibreSession();
+      renderManualSession(ses);
+      renderPostCardio(ses, "Cardio post-pesas (1 o 2 ejercicios)");
+    }
   }
 
-  $("nutriDayType").addEventListener("change", (e) => {
-    updateNutritionBar(e.target.value);
-  });
-
-  // Render vista entreno
-  function renderEntrenoView() {
-    const sem = getCurrentSemana();
-    const dia = getCurrentDia();
-    $("badgeBloque").textContent = `${plan.bloqueNombre} · ${sem.id}`;
-    updateNutritionBar(dia.tipoNutri || "media");
-
-    const rec = ensureSessionRecord();
-    $("inputFcReposo").value = rec.fcReposo || "";
-    $("inputSuenoFatiga").value = rec.sueno || "";
-
+  function renderRoutineExercises(dia, rec) {
     const container = $("sessionContainer");
     container.innerHTML = "";
 
     dia.ejercicios.forEach((ex) => {
+      const baseSeries = Number(ex.series) || 3;
       if (!rec.ejercicios[ex.id]) {
         rec.ejercicios[ex.id] = {
-          series: Array.from({ length: ex.series }, () => ({ peso: "", reps: "", done: false })),
+          series: Array.from({ length: baseSeries }, () => ({ peso: "", reps: "", nota: "", done: false })),
           rirReal: "",
           obs: ""
         };
       }
       const exRec = rec.ejercicios[ex.id];
-      while (exRec.series.length < ex.series) {
-        exRec.series.push({ peso: "", reps: "", done: false });
+      while (exRec.series.length < baseSeries) {
+        exRec.series.push({ peso: "", reps: "", nota: "", done: false });
       }
+      exRec.series.forEach((s) => { if (s.nota === undefined) s.nota = ""; });
 
       const tonelaje = calcExTonelaje(exRec.series);
-      const allDone = exRec.series.every((s) => s.done);
+      const allDone = exRec.series.length > 0 && exRec.series.every((s) => s.done);
+      const restSec = Number(ex.descanso) || 90;
+      const altsHtml = Array.isArray(ex.alternativas) && ex.alternativas.length
+        ? `<div class="ex-alt-box">🔄 <strong>Alternativas:</strong> ${ex.alternativas.map(escHtml).join(" · ")}</div>`
+        : "";
+      const espHtml = ex.especial
+        ? `<div class="ex-special-banner">⚡ ${escHtml(ex.especial)}</div>`
+        : "";
 
       const card = document.createElement("div");
       card.className = `exercise-card ${allDone ? "completed" : ""}`;
       card.innerHTML = `
         <div class="ex-header">
           <div>
-            <h3 class="ex-title">${ex.nombre}</h3>
+            <h3 class="ex-title">${escHtml(ex.nombre)}</h3>
             <div class="ex-badges">
-              <span class="tag">${ex.series}×${ex.repsObj} · RIR ${ex.rirObj}</span>
-              <span class="tag tag-ton" id="ton-${ex.id}">${tonelaje} kg</span>
-              <span class="tag tag-prev">${ex.prev}</span>
+              ${ex.musculoPrincipal ? `<span class="tag tag-muscle">${escHtml(ex.musculoPrincipal)}</span>` : ""}
+              <span class="tag">${baseSeries}×${escHtml(ex.repsObj)} · RIR ${escHtml(ex.rirObj)}</span>
+              <span class="tag">⏱ ${restSec}s</span>
+              <span class="tag tag-ton" id="ton-${escHtml(ex.id)}">${tonelaje} kg</span>
+              ${ex.prev ? `<span class="tag tag-prev">${escHtml(ex.prev)}</span>` : ""}
             </div>
           </div>
-          <button type="button" class="btn-visual" data-ex="${ex.id}">👁 Ver guía</button>
+          <button type="button" class="btn-visual" data-ex="${escHtml(ex.id)}">👁 Ver guía</button>
         </div>
-        <p class="ex-note-biomec">${ex.nota}</p>
+        ${espHtml}
+        ${altsHtml}
+        ${ex.nota ? `<p class="ex-note-biomec">${escHtml(ex.nota)}</p>` : ""}
         <div class="sets-list">
           ${exRec.series.map((s, idx) => `
-            <div class="set-row">
-              <span class="set-label">S${idx + 1}</span>
-              <div class="set-input-wrap">
-                <input type="number" step="0.5" inputmode="decimal" placeholder="kg"
-                  data-ex="${ex.id}" data-idx="${idx}" data-field="peso" value="${s.peso}" />
-                <span class="set-unit">kg</span>
+            <div class="set-block">
+              <div class="set-row">
+                <span class="set-label">S${idx + 1}</span>
+                <div class="set-input-wrap">
+                  <input type="number" step="0.5" inputmode="decimal" placeholder="kg"
+                    data-ex="${escHtml(ex.id)}" data-idx="${idx}" data-field="peso" value="${escHtml(s.peso)}" />
+                  <span class="set-unit">kg</span>
+                </div>
+                <div class="set-input-wrap">
+                  <input type="number" inputmode="numeric" placeholder="reps"
+                    data-ex="${escHtml(ex.id)}" data-idx="${idx}" data-field="reps" value="${escHtml(s.reps)}" />
+                  <span class="set-unit">r</span>
+                </div>
+                <button type="button" class="btn-set-done ${s.done ? "active" : ""}"
+                  data-ex="${escHtml(ex.id)}" data-idx="${idx}" data-rest="${restSec}">✓</button>
               </div>
-              <div class="set-input-wrap">
-                <input type="number" inputmode="numeric" placeholder="reps"
-                  data-ex="${ex.id}" data-idx="${idx}" data-field="reps" value="${s.reps}" />
-                <span class="set-unit">r</span>
-              </div>
-              <button type="button" class="btn-set-done ${s.done ? "active" : ""}"
-                data-ex="${ex.id}" data-idx="${idx}" data-rest="${ex.descanso || 90}">✓</button>
+              <input type="text" class="set-note-input" placeholder="Nota S${idx + 1} (ej. +2 descendentes, 1/2 peso...)"
+                data-ex="${escHtml(ex.id)}" data-idx="${idx}" data-field="nota" value="${escHtml(s.nota)}" />
             </div>
           `).join("")}
         </div>
+        <div class="sets-actions">
+          <button type="button" class="btn-secondary btn-sm" data-add-set="${escHtml(ex.id)}">+ Serie</button>
+          ${exRec.series.length > baseSeries ? `<button type="button" class="btn-ghost btn-sm" data-rem-set="${escHtml(ex.id)}">− Quitar extra</button>` : ""}
+        </div>
         <div class="ex-footer">
-          <input type="text" placeholder="RIR real" data-ex="${ex.id}" data-meta="rirReal" value="${exRec.rirReal || ""}" />
-          <input type="text" placeholder="Notas (molestias, asiento...)" data-ex="${ex.id}" data-meta="obs" value="${exRec.obs || ""}" />
+          <input type="text" placeholder="RIR real" data-ex="${escHtml(ex.id)}" data-meta="rirReal" value="${escHtml(exRec.rirReal || "")}" />
+          <input type="text" placeholder="Notas generales del ejercicio..." data-ex="${escHtml(ex.id)}" data-meta="obs" value="${escHtml(exRec.obs || "")}" />
         </div>
       `;
       container.appendChild(card);
     });
-
-    // Post-cardio
-    const pc = rec.postCardio || {};
-    $("postCardioTipo").value = pc.tipo || "";
-    $("postCardioMin").value = pc.min || "";
-    $("postCardioFc").value = pc.fc || "";
-    $("postCardioKcal").value = pc.kcal || "";
-    $("postCardioNotas").value = pc.notas || "";
-    const sugeridoEl = $("postCardioCard").querySelector(".card-subtitle");
-    sugeridoEl.textContent = `Cardio post-pesas (${dia.cardioSugerido})`;
   }
 
-  function calcExTonelaje(series) {
-    return series.reduce((sum, s) => {
-      const p = parseFloat(s.peso);
-      const r = parseFloat(s.reps);
-      return sum + (Number.isFinite(p) && Number.isFinite(r) ? p * r : 0);
-    }, 0);
-  }
+  // Listeners modo Rutina
+  $("inputRutinaFecha").addEventListener("input", () => {
+    const rec = ensureRoutineRecord();
+    if (rec) {
+      rec.fecha = $("inputRutinaFecha").value;
+      saveState();
+    }
+  });
 
-  // Delegación de eventos en ejercicios
+  ["inputFcReposo", "inputSuenoFatiga"].forEach((id) => {
+    $(id).addEventListener("input", () => {
+      const rec = ensureRoutineRecord();
+      if (!rec) return;
+      rec.fcReposo = $("inputFcReposo").value;
+      rec.sueno = $("inputSuenoFatiga").value;
+      saveState();
+    });
+  });
+
   $("sessionContainer").addEventListener("input", (e) => {
     const t = e.target;
     const exId = t.dataset.ex;
     if (!exId) return;
-    const rec = ensureSessionRecord();
+    const rec = ensureRoutineRecord();
+    if (!rec) return;
     const exRec = rec.ejercicios[exId];
+    if (!exRec) return;
 
     if (t.dataset.field) {
       const idx = Number(t.dataset.idx);
       exRec.series[idx][t.dataset.field] = t.value;
-      const tonEl = $(`ton-${exId}`);
-      if (tonEl) tonEl.textContent = `${calcExTonelaje(exRec.series)} kg`;
+      if (t.dataset.field === "peso" || t.dataset.field === "reps") {
+        const tonEl = $(`ton-${exId}`);
+        if (tonEl) tonEl.textContent = `${calcExTonelaje(exRec.series)} kg`;
+      }
       saveState();
     } else if (t.dataset.meta) {
       exRec[t.dataset.meta] = t.value;
@@ -2139,15 +2197,45 @@ window.XlsxWriter = (function () {
   $("sessionContainer").addEventListener("click", (e) => {
     const btnVisual = e.target.closest(".btn-visual");
     if (btnVisual) {
-      openExerciseModal(btnVisual.dataset.ex);
+      const dia = getCurrentDia();
+      const ex = dia?.ejercicios.find((x) => x.id === btnVisual.dataset.ex);
+      if (ex) openExerciseModal(ex);
       return;
     }
+
+    const btnAddSet = e.target.closest("[data-add-set]");
+    if (btnAddSet) {
+      const rec = ensureRoutineRecord();
+      const exRec = rec?.ejercicios[btnAddSet.dataset.addSet];
+      if (exRec) {
+        exRec.series.push({ peso: "", reps: "", nota: "", done: false });
+        saveState();
+        renderRoutineExercises(getCurrentDia(), rec);
+      }
+      return;
+    }
+
+    const btnRemSet = e.target.closest("[data-rem-set]");
+    if (btnRemSet) {
+      const dia = getCurrentDia();
+      const ex = dia?.ejercicios.find((x) => x.id === btnRemSet.dataset.remSet);
+      const rec = ensureRoutineRecord();
+      const exRec = rec?.ejercicios[btnRemSet.dataset.remSet];
+      if (ex && exRec && exRec.series.length > (Number(ex.series) || 1)) {
+        exRec.series.pop();
+        saveState();
+        renderRoutineExercises(dia, rec);
+      }
+      return;
+    }
+
     const btnDone = e.target.closest(".btn-set-done");
     if (btnDone) {
       const exId = btnDone.dataset.ex;
       const idx = Number(btnDone.dataset.idx);
-      const rec = ensureSessionRecord();
-      const s = rec.ejercicios[exId].series[idx];
+      const rec = ensureRoutineRecord();
+      const s = rec?.ejercicios[exId]?.series[idx];
+      if (!s) return;
       s.done = !s.done;
       btnDone.classList.toggle("active", s.done);
       btnDone.closest(".exercise-card").classList.toggle(
@@ -2155,35 +2243,278 @@ window.XlsxWriter = (function () {
         rec.ejercicios[exId].series.every((x) => x.done)
       );
       saveState();
-      if (s.done) {
-        const rest = Number(btnDone.dataset.rest) || 90;
-        startTimer(rest);
-      }
+      if (s.done) startTimer(Number(btnDone.dataset.rest) || 90);
     }
   });
 
-  // Biometría y post-cardio listeners
-  ["inputFcReposo", "inputSuenoFatiga"].forEach((id) => {
+  // Render Modo Libre Manual de Pesas
+  function renderManualSession(ses) {
+    const sel = $("selectLibreSession");
+    sel.innerHTML = state.sesionesPesasLibres
+      .map((s) => `<option value="${escHtml(s.id)}">${escHtml(s.fecha || "")} — ${escHtml(s.titulo || "Sin título")}</option>`)
+      .join("");
+    sel.value = ses.id;
+
+    $("manualFecha").value = ses.fecha || todayStr();
+    $("manualTitulo").value = ses.titulo || "";
+    $("manualFcReposo").value = ses.fcReposo || "";
+    $("manualSueno").value = ses.sueno || "";
+
+    const container = $("manualExercisesContainer");
+    container.innerHTML = "";
+    if (!ses.ejercicios.length) {
+      container.innerHTML = `<div class="card"><p class="muted-text" style="margin:0;">Pulsa <strong>+ Añadir ejercicio</strong> para empezar a registrar ejercicios manuales en esta sesión.</p></div>`;
+      return;
+    }
+
+    ses.ejercicios.forEach((ex, exIdx) => {
+      const ton = calcExTonelaje(ex.series);
+      const allDone = ex.series.length > 0 && ex.series.every((s) => s.done);
+      const musOpts = window.MUSCULOS_PRINCIPALES.map((m) =>
+        `<option value="${escHtml(m)}" ${ex.musculoPrincipal === m ? "selected" : ""}>${escHtml(m)}</option>`
+      ).join("");
+      const restOpts = window.DESCANSOS_OPCIONES.map((sec) =>
+        `<option value="${sec}" ${Number(ex.descanso) === sec ? "selected" : ""}>${sec} s</option>`
+      ).join("");
+
+      const card = document.createElement("div");
+      card.className = `exercise-card ${allDone ? "completed" : ""}`;
+      card.innerHTML = `
+        <div class="ex-header">
+          <div>
+            <input type="text" placeholder="Nombre del ejercicio" data-mex="${exIdx}" data-mfield="nombre" value="${escHtml(ex.nombre)}" />
+            <div class="ex-badges">
+              <span class="tag tag-ton" id="mton-${exIdx}">${ton} kg</span>
+            </div>
+          </div>
+          <button type="button" class="btn-danger btn-sm" data-del-mex="${exIdx}" title="Quitar ejercicio">🗑</button>
+        </div>
+        <div class="manual-ex-grid">
+          <div class="field-group">
+            <label>Músculo principal</label>
+            <select data-mex="${exIdx}" data-mfield="musculoPrincipal">${musOpts}</select>
+          </div>
+          <div class="field-group">
+            <label>Descanso entre series</label>
+            <select data-mex="${exIdx}" data-mfield="descanso">${restOpts}</select>
+          </div>
+        </div>
+        <div class="sets-list">
+          ${ex.series.map((s, sIdx) => `
+            <div class="set-block">
+              <div class="set-row">
+                <span class="set-label">S${sIdx + 1}</span>
+                <div class="set-input-wrap">
+                  <input type="number" step="0.5" inputmode="decimal" placeholder="kg"
+                    data-mex="${exIdx}" data-sidx="${sIdx}" data-sfield="peso" value="${escHtml(s.peso)}" />
+                  <span class="set-unit">kg</span>
+                </div>
+                <div class="set-input-wrap">
+                  <input type="number" inputmode="numeric" placeholder="reps"
+                    data-mex="${exIdx}" data-sidx="${sIdx}" data-sfield="reps" value="${escHtml(s.reps)}" />
+                  <span class="set-unit">r</span>
+                </div>
+                <button type="button" class="btn-set-done ${s.done ? "active" : ""}"
+                  data-mdone-ex="${exIdx}" data-mdone-s="${sIdx}">✓</button>
+              </div>
+              <input type="text" class="set-note-input" placeholder="Nota S${sIdx + 1} (ej. +2 series descendentes)"
+                data-mex="${exIdx}" data-sidx="${sIdx}" data-sfield="nota" value="${escHtml(s.nota || "")}" />
+            </div>
+          `).join("")}
+        </div>
+        <div class="sets-actions">
+          <button type="button" class="btn-secondary btn-sm" data-madd-set="${exIdx}">+ Serie</button>
+          ${ex.series.length > 1 ? `<button type="button" class="btn-ghost btn-sm" data-mrem-set="${exIdx}">− Serie</button>` : ""}
+        </div>
+        <div class="ex-footer">
+          <input type="text" placeholder="RIR real" data-mex="${exIdx}" data-mfield="rirReal" value="${escHtml(ex.rirReal || "")}" />
+          <input type="text" placeholder="Notas del ejercicio..." data-mex="${exIdx}" data-mfield="obs" value="${escHtml(ex.obs || "")}" />
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  $("selectLibreSession").addEventListener("change", (e) => {
+    state.selectedLibreSessionId = e.target.value;
+    saveState();
+    renderEntrenoView();
+  });
+
+  $("btnNewLibreSession").addEventListener("click", () => {
+    const s = createManualSession(todayStr());
+    state.sesionesPesasLibres.unshift(s);
+    state.selectedLibreSessionId = s.id;
+    saveState();
+    renderEntrenoView();
+    showToast("Nueva sesión libre creada");
+  });
+
+  $("btnDelLibreSession").addEventListener("click", () => {
+    if (!state.sesionesPesasLibres.length) return;
+    if (!confirm("¿Borrar esta sesión libre de pesas?")) return;
+    state.sesionesPesasLibres = state.sesionesPesasLibres.filter((s) => s.id !== state.selectedLibreSessionId);
+    state.selectedLibreSessionId = state.sesionesPesasLibres[0]?.id || "";
+    saveState();
+    renderEntrenoView();
+  });
+
+  ["manualFecha", "manualTitulo", "manualFcReposo", "manualSueno"].forEach((id) => {
     $(id).addEventListener("input", () => {
-      const rec = ensureSessionRecord();
-      rec.fcReposo = $("inputFcReposo").value;
-      rec.sueno = $("inputSuenoFatiga").value;
+      const ses = ensureActiveLibreSession();
+      ses.fecha = $("manualFecha").value;
+      ses.titulo = $("manualTitulo").value;
+      ses.fcReposo = $("manualFcReposo").value;
+      ses.sueno = $("manualSueno").value;
+      saveState();
+      const opt = $("selectLibreSession").selectedOptions[0];
+      if (opt) opt.textContent = `${ses.fecha || ""} — ${ses.titulo || "Sin título"}`;
+    });
+  });
+
+  $("btnAddManualEx").addEventListener("click", () => {
+    const ses = ensureActiveLibreSession();
+    ses.ejercicios.push({
+      id: "mex_" + Date.now().toString(36),
+      nombre: "",
+      musculoPrincipal: window.MUSCULOS_PRINCIPALES[0],
+      descanso: 90,
+      series: [
+        { peso: "", reps: "", nota: "", done: false },
+        { peso: "", reps: "", nota: "", done: false },
+        { peso: "", reps: "", nota: "", done: false }
+      ],
+      rirReal: "",
+      obs: ""
+    });
+    saveState();
+    renderManualSession(ses);
+  });
+
+  $("manualExercisesContainer").addEventListener("input", (e) => {
+    const t = e.target;
+    const exIdx = t.dataset.mex;
+    if (exIdx === undefined) return;
+    const ses = ensureActiveLibreSession();
+    const ex = ses.ejercicios[Number(exIdx)];
+    if (!ex) return;
+
+    if (t.dataset.sfield) {
+      const sIdx = Number(t.dataset.sidx);
+      ex.series[sIdx][t.dataset.sfield] = t.value;
+      if (t.dataset.sfield === "peso" || t.dataset.sfield === "reps") {
+        const tonEl = $(`mton-${exIdx}`);
+        if (tonEl) tonEl.textContent = `${calcExTonelaje(ex.series)} kg`;
+      }
+      saveState();
+    } else if (t.dataset.mfield) {
+      ex[t.dataset.mfield] = t.dataset.mfield === "descanso" ? Number(t.value) : t.value;
+      saveState();
+    }
+  });
+
+  $("manualExercisesContainer").addEventListener("click", (e) => {
+    const ses = ensureActiveLibreSession();
+
+    const delEx = e.target.closest("[data-del-mex]");
+    if (delEx) {
+      ses.ejercicios.splice(Number(delEx.dataset.delMex), 1);
+      saveState();
+      renderManualSession(ses);
+      return;
+    }
+
+    const addS = e.target.closest("[data-madd-set]");
+    if (addS) {
+      const ex = ses.ejercicios[Number(addS.dataset.maddSet)];
+      if (ex) {
+        ex.series.push({ peso: "", reps: "", nota: "", done: false });
+        saveState();
+        renderManualSession(ses);
+      }
+      return;
+    }
+
+    const remS = e.target.closest("[data-mrem-set]");
+    if (remS) {
+      const ex = ses.ejercicios[Number(remS.dataset.mremSet)];
+      if (ex && ex.series.length > 1) {
+        ex.series.pop();
+        saveState();
+        renderManualSession(ses);
+      }
+      return;
+    }
+
+    const doneBtn = e.target.closest("[data-mdone-ex]");
+    if (doneBtn) {
+      const ex = ses.ejercicios[Number(doneBtn.dataset.mdoneEx)];
+      const s = ex?.series[Number(doneBtn.dataset.mdoneS)];
+      if (!s) return;
+      s.done = !s.done;
+      doneBtn.classList.toggle("active", s.done);
+      doneBtn.closest(".exercise-card").classList.toggle("completed", ex.series.every((x) => x.done));
+      saveState();
+      if (s.done) startTimer(Number(ex.descanso) || 90);
+    }
+  });
+
+  // Cardio post-pesas (1 y 2)
+  function renderPostCardio(owner, titleText) {
+    $("postCardioTitle").textContent = titleText;
+    const arr = normalizeCardioArray(owner?.postCardio);
+    const [c1, c2] = arr;
+    $("pc1Tipo").value = c1.tipo || "";
+    $("pc1Min").value = c1.min || "";
+    $("pc1Dist").value = c1.dist || "";
+    $("pc1Fc").value = c1.fc || "";
+    $("pc1Kcal").value = c1.kcal || "";
+    $("pc1Notas").value = c1.notas || "";
+
+    $("pc2Tipo").value = c2.tipo || "";
+    $("pc2Min").value = c2.min || "";
+    $("pc2Dist").value = c2.dist || "";
+    $("pc2Fc").value = c2.fc || "";
+    $("pc2Kcal").value = c2.kcal || "";
+    $("pc2Notas").value = c2.notas || "";
+
+    const hasC2 = Boolean(c2.tipo || c2.min || c2.dist || c2.fc || c2.kcal || c2.notas);
+    $("postCardio2Wrap").classList.toggle("hidden", !hasC2);
+    $("btnToggleCardio2").textContent = hasC2 ? "− Ocultar 2.º cardio" : "+ Añadir 2.º ejercicio de cardio";
+  }
+
+  ["pc1Tipo", "pc1Min", "pc1Dist", "pc1Fc", "pc1Kcal", "pc1Notas",
+   "pc2Tipo", "pc2Min", "pc2Dist", "pc2Fc", "pc2Kcal", "pc2Notas"].forEach((id) => {
+    $(id).addEventListener("input", () => {
+      const owner = getActivePostCardioOwner();
+      if (!owner) return;
+      owner.postCardio = [
+        {
+          tipo: $("pc1Tipo").value,
+          min: $("pc1Min").value,
+          dist: $("pc1Dist").value,
+          fc: $("pc1Fc").value,
+          kcal: $("pc1Kcal").value,
+          notas: $("pc1Notas").value
+        },
+        {
+          tipo: $("pc2Tipo").value,
+          min: $("pc2Min").value,
+          dist: $("pc2Dist").value,
+          fc: $("pc2Fc").value,
+          kcal: $("pc2Kcal").value,
+          notas: $("pc2Notas").value
+        }
+      ];
       saveState();
     });
   });
 
-  ["postCardioTipo", "postCardioMin", "postCardioFc", "postCardioKcal", "postCardioNotas"].forEach((id) => {
-    $(id).addEventListener("input", () => {
-      const rec = ensureSessionRecord();
-      rec.postCardio = {
-        tipo: $("postCardioTipo").value,
-        min: $("postCardioMin").value,
-        fc: $("postCardioFc").value,
-        kcal: $("postCardioKcal").value,
-        notas: $("postCardioNotas").value
-      };
-      saveState();
-    });
+  $("btnToggleCardio2").addEventListener("click", () => {
+    const wrap = $("postCardio2Wrap");
+    const willShow = wrap.classList.contains("hidden");
+    wrap.classList.toggle("hidden", !willShow);
+    $("btnToggleCardio2").textContent = willShow ? "− Ocultar 2.º cardio" : "+ Añadir 2.º ejercicio de cardio";
   });
 
   // Cronómetro
@@ -2205,6 +2536,7 @@ window.XlsxWriter = (function () {
     }
     clearInterval(timerInterval);
     $("timerDrawer").classList.remove("hidden");
+    $("btnTimerStart").textContent = "Pausar";
     updateTimerUI();
     timerInterval = setInterval(() => {
       timerRemaining--;
@@ -2212,6 +2544,7 @@ window.XlsxWriter = (function () {
       if (timerRemaining <= 0) {
         clearInterval(timerInterval);
         timerInterval = null;
+        $("btnTimerStart").textContent = "Iniciar";
         updateTimerUI();
         if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
         showToast("⏱ Descanso completado — ¡Siguiente serie!");
@@ -2228,7 +2561,6 @@ window.XlsxWriter = (function () {
       $("btnTimerStart").textContent = "Reanudar";
       updateTimerUI();
     } else {
-      $("btnTimerStart").textContent = "Pausar";
       startTimer(timerRemaining || timerSeconds);
     }
   });
@@ -2240,36 +2572,33 @@ window.XlsxWriter = (function () {
     updateTimerUI();
   });
   document.querySelectorAll(".timer-presets .btn-chip").forEach((b) => {
-    b.addEventListener("click", () => {
-      $("btnTimerStart").textContent = "Pausar";
-      startTimer(Number(b.dataset.sec));
-    });
+    b.addEventListener("click", () => startTimer(Number(b.dataset.sec)));
   });
 
   // Modal Guía Visual
-  function openExerciseModal(exId) {
-    activeModalExId = exId;
-    const dia = getCurrentDia();
-    const ex = dia.ejercicios.find((x) => x.id === exId) || { nombre: exId };
-    const vis = window.EJERCICIOS_VISUAL.obtener(exId);
-
+  function openExerciseModal(ex) {
+    activeModalExObj = ex;
+    const vis = window.EJERCICIOS_VISUAL.obtener(ex);
     $("modalTitle").textContent = ex.nombre;
-    $("modalMeta").innerHTML = vis.musculos.map((m) => `<span class="tag">${m}</span>`).join("");
-    $("modalCuesList").innerHTML = vis.claves.map((c) => `<li>${c}</li>`).join("");
-
-    renderModalMedia(exId, vis.svg);
+    $("modalMeta").innerHTML = `<span class="tag tag-muscle">${escHtml(vis.musculo)}</span><span class="tag">⏱ ${Number(ex.descanso) || 90}s</span>`;
+    $("modalCuesList").innerHTML = vis.claves.map((c) => `<li>${escHtml(c)}</li>`).join("");
+    renderModalMedia(ex.id, vis.svg);
     $("exerciseModal").classList.remove("hidden");
   }
 
   function renderModalMedia(exId, fallbackSvg) {
     const custom = customMedia[exId];
     const stage = $("modalVisual");
+    stage.innerHTML = "";
     if (custom && custom.dataUrl) {
+      const el = document.createElement(custom.type.startsWith("video/") ? "video" : "img");
+      el.src = custom.dataUrl;
       if (custom.type.startsWith("video/")) {
-        stage.innerHTML = `<video src="${custom.dataUrl}" controls loop autoplay muted playsinline></video>`;
+        el.controls = true; el.loop = true; el.autoplay = true; el.muted = true; el.playsInline = true;
       } else {
-        stage.innerHTML = `<img src="${custom.dataUrl}" alt="Demostración ejercicio" />`;
+        el.alt = "Demostración ejercicio";
       }
+      stage.appendChild(el);
       $("btnRemoveCustomMedia").classList.remove("hidden");
     } else {
       stage.innerHTML = fallbackSvg;
@@ -2284,13 +2613,13 @@ window.XlsxWriter = (function () {
 
   $("inputCustomMedia").addEventListener("change", (e) => {
     const file = e.target.files[0];
-    if (!file || !activeModalExId) return;
+    if (!file || !activeModalExObj) return;
     const reader = new FileReader();
     reader.onload = () => {
-      customMedia[activeModalExId] = { type: file.type, dataUrl: reader.result };
+      customMedia[activeModalExObj.id] = { type: file.type, dataUrl: reader.result };
       saveCustomMedia();
-      const vis = window.EJERCICIOS_VISUAL.obtener(activeModalExId);
-      renderModalMedia(activeModalExId, vis.svg);
+      const vis = window.EJERCICIOS_VISUAL.obtener(activeModalExObj);
+      renderModalMedia(activeModalExObj.id, vis.svg);
       showToast("Archivo visual adjuntado en el móvil");
     };
     reader.readAsDataURL(file);
@@ -2298,15 +2627,15 @@ window.XlsxWriter = (function () {
   });
 
   $("btnRemoveCustomMedia").addEventListener("click", () => {
-    if (!activeModalExId) return;
-    delete customMedia[activeModalExId];
+    if (!activeModalExObj) return;
+    delete customMedia[activeModalExObj.id];
     saveCustomMedia();
-    const vis = window.EJERCICIOS_VISUAL.obtener(activeModalExId);
-    renderModalMedia(activeModalExId, vis.svg);
+    const vis = window.EJERCICIOS_VISUAL.obtener(activeModalExObj);
+    renderModalMedia(activeModalExObj.id, vis.svg);
   });
 
-  // Sesiones Libres ("Sin formato")
-  $("libreFecha").value = new Date().toISOString().slice(0, 10);
+  // Actividades Libres (con edición)
+  $("libreFecha").value = todayStr();
 
   document.querySelectorAll("#quickLibreTags .btn-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -2314,11 +2643,21 @@ window.XlsxWriter = (function () {
     });
   });
 
+  function resetLibreForm() {
+    editingLibreId = null;
+    $("formLibre").reset();
+    $("libreFecha").value = todayStr();
+    $("editingBanner").classList.add("hidden");
+    $("btnSubmitLibre").textContent = "Guardar Sesión Libre";
+  }
+
+  $("btnCancelEditLibre").addEventListener("click", resetLibreForm);
+
   $("formLibre").addEventListener("submit", (e) => {
     e.preventDefault();
     const item = {
-      id: Date.now().toString(36),
-      semana: state.selectedSemana,
+      id: editingLibreId || Date.now().toString(36),
+      semana: state.selectedSemana || "",
       fecha: $("libreFecha").value,
       actividad: $("libreActividad").value.trim(),
       duracion: $("libreDuracion").value.trim(),
@@ -2329,12 +2668,19 @@ window.XlsxWriter = (function () {
       fcReposo: $("libreFcReposo").value.trim(),
       notas: $("libreNotas").value.trim()
     };
-    state.sesionesLibres.unshift(item);
+
+    if (editingLibreId) {
+      const idx = state.sesionesLibres.findIndex((x) => x.id === editingLibreId);
+      if (idx >= 0) state.sesionesLibres[idx] = item;
+      else state.sesionesLibres.unshift(item);
+      showToast("Sesión actualizada");
+    } else {
+      state.sesionesLibres.unshift(item);
+      showToast("Sesión libre guardada");
+    }
     saveState();
-    e.target.reset();
-    $("libreFecha").value = new Date().toISOString().slice(0, 10);
+    resetLibreForm();
     renderLibreList();
-    showToast("Sesión libre guardada");
   });
 
   function renderLibreList() {
@@ -2342,94 +2688,174 @@ window.XlsxWriter = (function () {
     const items = state.sesionesLibres;
     $("libreCount").textContent = items.length;
     if (!items.length) {
-      list.innerHTML = `<p class="muted-text">Aún no hay sesiones libres registradas.</p>`;
+      list.innerHTML = `<p class="muted-text">Aún no hay actividades libres registradas.</p>`;
       return;
     }
     list.innerHTML = items.map((it) => `
       <div class="libre-item">
-        <div>
-          <div class="libre-item-title">${it.actividad} <span class="muted-text">(${it.fecha})</span></div>
+        <div class="libre-item-info">
+          <div class="libre-item-title">${escHtml(it.actividad)} <span class="muted-text">(${escHtml(it.fecha)})</span></div>
           <div class="libre-item-meta">
-            ${it.duracion ? it.duracion + " min" : ""}
-            ${it.distancia ? " · " + it.distancia : ""}
-            ${it.fc ? " · " + it.fc + " ppm" : ""}
-            ${it.kcal ? " · " + it.kcal + " kcal" : ""}
-            ${it.rpe ? " · RPE " + it.rpe + "/10" : ""}
+            ${it.duracion ? escHtml(it.duracion) + " min" : ""}
+            ${it.distancia ? " · " + escHtml(it.distancia) : ""}
+            ${it.fc ? " · " + escHtml(it.fc) + " ppm" : ""}
+            ${it.kcal ? " · " + escHtml(it.kcal) + " kcal" : ""}
+            ${it.rpe ? " · RPE " + escHtml(it.rpe) + "/10" : ""}
           </div>
-          ${it.notas ? `<div class="libre-item-meta">${it.notas}</div>` : ""}
+          ${it.notas ? `<div class="libre-item-meta">${escHtml(it.notas)}</div>` : ""}
         </div>
-        <button type="button" class="btn-del-libre" data-id="${it.id}" title="Eliminar">✕</button>
+        <div class="libre-item-actions">
+          <button type="button" class="btn-edit-libre" data-edit-id="${escHtml(it.id)}" title="Editar">✏️</button>
+          <button type="button" class="btn-del-libre" data-del-id="${escHtml(it.id)}" title="Eliminar">✕</button>
+        </div>
       </div>
     `).join("");
   }
 
   $("libreList").addEventListener("click", (e) => {
-    const btn = e.target.closest(".btn-del-libre");
-    if (!btn) return;
-    state.sesionesLibres = state.sesionesLibres.filter((x) => x.id !== btn.dataset.id);
-    saveState();
-    renderLibreList();
+    const editBtn = e.target.closest("[data-edit-id]");
+    if (editBtn) {
+      const it = state.sesionesLibres.find((x) => x.id === editBtn.dataset.editId);
+      if (!it) return;
+      editingLibreId = it.id;
+      $("libreFecha").value = it.fecha || todayStr();
+      $("libreActividad").value = it.actividad || "";
+      $("libreDuracion").value = it.duracion || "";
+      $("libreDistancia").value = it.distancia || "";
+      $("libreFc").value = it.fc || "";
+      $("libreKcal").value = it.kcal || "";
+      $("libreRpe").value = it.rpe || "";
+      $("libreFcReposo").value = it.fcReposo || "";
+      $("libreNotas").value = it.notas || "";
+      $("editingBanner").classList.remove("hidden");
+      $("btnSubmitLibre").textContent = "Actualizar Sesión";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const delBtn = e.target.closest("[data-del-id]");
+    if (delBtn) {
+      if (editingLibreId === delBtn.dataset.delId) resetLibreForm();
+      state.sesionesLibres = state.sesionesLibres.filter((x) => x.id !== delBtn.dataset.delId);
+      saveState();
+      renderLibreList();
+    }
   });
 
-  // Exportación y Resumen
-  function buildWeekSummaryData() {
-    const sem = getCurrentSemana();
+  // Construcción de resumen y exportaciones
+  function collectExportData() {
     const pesasRows = [];
     const cardioRows = [];
     let totalTonelaje = 0;
     let sesionesPesasCount = 0;
 
-    sem.dias.forEach((dia) => {
-      const key = `${sem.id}__${dia.id}`;
-      const rec = state.registros[key];
-      if (!rec) return;
+    // 1. Sesiones de Rutina precargada
+    if (hasLoadedPlan()) {
+      plan.semanas.forEach((sem) => {
+        (sem.dias || []).forEach((dia) => {
+          const rec = state.registros[`${sem.id}__${dia.id}`];
+          if (!rec) return;
+          let diaTieneDatos = false;
+          (dia.ejercicios || []).forEach((ex) => {
+            const exRec = rec.ejercicios?.[ex.id];
+            if (!exRec) return;
+            const hayAlgo = exRec.series.some((s) => s.peso || s.reps || s.nota);
+            if (hayAlgo) {
+              diaTieneDatos = true;
+              const ton = calcExTonelaje(exRec.series);
+              totalTonelaje += ton;
+              pesasRows.push({
+                modo: "Rutina",
+                semana: sem.id,
+                fecha: rec.fecha || "",
+                dia: dia.nombre,
+                ejercicio: ex.nombre,
+                musculo: ex.musculoPrincipal || "",
+                descanso: Number(ex.descanso) || 90,
+                especial: ex.especial || "",
+                objetivo: `${ex.series}x${ex.repsObj}`,
+                series: exRec.series,
+                rirObj: ex.rirObj || "",
+                rirReal: exRec.rirReal || "",
+                tonelaje: ton,
+                obs: exRec.obs || ""
+              });
+            }
+          });
+          if (diaTieneDatos) sesionesPesasCount++;
 
-      let diaTieneDatos = false;
-      dia.ejercicios.forEach((ex) => {
-        const exRec = rec.ejercicios?.[ex.id];
-        if (!exRec) return;
-        const ton = calcExTonelaje(exRec.series);
-        const hayAlgo = exRec.series.some((s) => s.peso || s.reps);
+          normalizeCardioArray(rec.postCardio).forEach((pc, idx) => {
+            if (pc.tipo || pc.min || pc.dist || pc.fc) {
+              cardioRows.push({
+                fecha: rec.fecha || "",
+                origen: `${dia.nombre} (Post-pesas ${idx + 1})`,
+                actividad: pc.tipo || `Cardio ${idx + 1}`,
+                duracion: pc.min || "",
+                distancia: pc.dist || "",
+                fc: pc.fc || "",
+                kcal: pc.kcal || "",
+                fcReposo: rec.fcReposo || "",
+                suenoRpe: rec.sueno || "",
+                notas: pc.notas || ""
+              });
+            }
+          });
+        });
+      });
+    }
+
+    // 2. Sesiones de Pesas en Modo Libre (Manual)
+    state.sesionesPesasLibres.forEach((ses) => {
+      let sesTieneDatos = false;
+      (ses.ejercicios || []).forEach((ex) => {
+        const hayAlgo = (ex.series || []).some((s) => s.peso || s.reps || s.nota) || ex.nombre;
         if (hayAlgo) {
-          diaTieneDatos = true;
+          sesTieneDatos = true;
+          const ton = calcExTonelaje(ex.series);
           totalTonelaje += ton;
           pesasRows.push({
-            semana: sem.id,
-            dia: dia.nombre,
-            ejercicio: ex.nombre,
-            objetivo: `${ex.series}x${ex.repsObj}`,
-            series: exRec.series,
-            rirObj: ex.rirObj,
-            rirReal: exRec.rirReal || "",
+            modo: "Libre Manual",
+            semana: "Libre",
+            fecha: ses.fecha || "",
+            dia: ses.titulo || "Sesión libre",
+            ejercicio: ex.nombre || "Ejercicio sin nombre",
+            musculo: ex.musculoPrincipal || "",
+            descanso: Number(ex.descanso) || 90,
+            especial: "",
+            objetivo: `${ex.series.length} series`,
+            series: ex.series,
+            rirObj: "",
+            rirReal: ex.rirReal || "",
             tonelaje: ton,
-            obs: exRec.obs || ""
+            obs: ex.obs || ""
           });
         }
       });
+      if (sesTieneDatos) sesionesPesasCount++;
 
-      if (diaTieneDatos) sesionesPesasCount++;
-
-      const pc = rec.postCardio;
-      if (pc && (pc.tipo || pc.min || pc.fc)) {
-        cardioRows.push({
-          fecha: rec.fecha || "",
-          origen: `${dia.nombre} (post-pesas)`,
-          actividad: pc.tipo || "Cardio post-pesas",
-          duracion: pc.min || "",
-          distancia: "",
-          fc: pc.fc || "",
-          kcal: pc.kcal || "",
-          fcReposo: rec.fcReposo || "",
-          suenoRpe: rec.sueno || "",
-          notas: pc.notas || ""
-        });
-      }
+      normalizeCardioArray(ses.postCardio).forEach((pc, idx) => {
+        if (pc.tipo || pc.min || pc.dist || pc.fc) {
+          cardioRows.push({
+            fecha: ses.fecha || "",
+            origen: `${ses.titulo || "Libre"} (Post-pesas ${idx + 1})`,
+            actividad: pc.tipo || `Cardio ${idx + 1}`,
+            duracion: pc.min || "",
+            distancia: pc.dist || "",
+            fc: pc.fc || "",
+            kcal: pc.kcal || "",
+            fcReposo: ses.fcReposo || "",
+            suenoRpe: ses.sueno || "",
+            notas: pc.notas || ""
+          });
+        }
+      });
     });
 
+    // 3. Actividades Libres sueltas
     state.sesionesLibres.forEach((l) => {
       cardioRows.push({
         fecha: l.fecha,
-        origen: "Sesión Libre",
+        origen: "Actividad Libre",
         actividad: l.actividad,
         duracion: l.duracion,
         distancia: l.distancia,
@@ -2441,38 +2867,46 @@ window.XlsxWriter = (function () {
       });
     });
 
-    return { sem, pesasRows, cardioRows, totalTonelaje, sesionesPesasCount };
+    return { pesasRows, cardioRows, totalTonelaje, sesionesPesasCount };
+  }
+
+  function buildChatSummaryText(data) {
+    const lines = [
+      `RESUMEN ENTRENO (${plan.bloqueNombre || "Personal"})`,
+      `Tonelaje total pesas: ${data.totalTonelaje} kg · Sesiones pesas: ${data.sesionesPesasCount} · Cardio/Libres: ${data.cardioRows.length}`,
+      ""
+    ];
+    if (data.pesasRows.length) {
+      lines.push("--- PESAS ---");
+      let lastHeader = "";
+      data.pesasRows.forEach((r) => {
+        const hdr = `[${r.modo}] ${r.fecha} · ${r.dia}`;
+        if (hdr !== lastHeader) {
+          lines.push(`\n${hdr}`);
+          lastHeader = hdr;
+        }
+        const sTxt = r.series
+          .filter((s) => s.peso || s.reps || s.nota)
+          .map((s) => `${s.peso || 0}x${s.reps || 0}${s.nota ? " (" + s.nota + ")" : ""}`)
+          .join(", ");
+        lines.push(`- ${r.ejercicio} [${r.musculo} | ${r.descanso}s]: ${sTxt} | Ton: ${r.tonelaje} kg${r.rirReal ? ` | RIR: ${r.rirReal}` : ""}${r.especial ? ` | ${r.especial}` : ""}${r.obs ? ` | Nota: ${r.obs}` : ""}`);
+      });
+    }
+    if (data.cardioRows.length) {
+      lines.push("\n--- CARDIO Y ACTIVIDADES LIBRES ---");
+      data.cardioRows.forEach((c) => {
+        lines.push(`- ${c.fecha} | ${c.origen} | ${c.actividad}: ${c.duracion || "-"} min${c.distancia ? ", " + c.distancia : ""}${c.fc ? ", " + c.fc + " ppm" : ""}${c.kcal ? ", " + c.kcal + " kcal" : ""}${c.notas ? " (" + c.notas + ")" : ""}`);
+      });
+    }
+    return lines.join("\n");
   }
 
   function renderExportView() {
-    const data = buildWeekSummaryData();
+    const data = collectExportData();
     $("statTonelaje").textContent = `${data.totalTonelaje} kg`;
     $("statSesiones").textContent = data.sesionesPesasCount;
     $("statLibres").textContent = data.cardioRows.length;
     $("previewTexto").textContent = buildChatSummaryText(data);
-  }
-
-  function buildChatSummaryText(data) {
-    const lines = [`RESUMEN ${data.sem.nombre} (${plan.bloqueNombre})`, `Tonelaje total pesas: ${data.totalTonelaje} kg`, ""];
-    if (data.pesasRows.length) {
-      lines.push("--- PESAS ---");
-      let lastDia = "";
-      data.pesasRows.forEach((r) => {
-        if (r.dia !== lastDia) {
-          lines.push(`\n[${r.dia}]`);
-          lastDia = r.dia;
-        }
-        const sTxt = r.series.filter((s) => s.peso || s.reps).map((s) => `${s.peso || 0}x${s.reps || 0}`).join(", ");
-        lines.push(`- ${r.ejercicio}: ${sTxt} | Ton: ${r.tonelaje} kg${r.rirReal ? ` | RIR: ${r.rirReal}` : ""}${r.obs ? ` | Nota: ${r.obs}` : ""}`);
-      });
-    }
-    if (data.cardioRows.length) {
-      lines.push("\n--- CARDIO Y SESIONES LIBRES ---");
-      data.cardioRows.forEach((c) => {
-        lines.push(`- ${c.fecha} | ${c.actividad}: ${c.duracion || "-"} min${c.distancia ? ", " + c.distancia : ""}${c.fc ? ", " + c.fc + " ppm" : ""}${c.kcal ? ", " + c.kcal + " kcal" : ""}${c.notas ? " (" + c.notas + ")" : ""}`);
-      });
-    }
-    return lines.join("\n");
   }
 
   function downloadBlob(blob, filename) {
@@ -2487,15 +2921,20 @@ window.XlsxWriter = (function () {
   }
 
   $("btnExportXlsx").addEventListener("click", () => {
-    const data = buildWeekSummaryData();
+    const data = collectExportData();
+    const maxSeries = Math.max(4, ...data.pesasRows.map((r) => r.series.length), 0);
+    const sHeaders = [];
+    for (let i = 1; i <= maxSeries; i++) {
+      sHeaders.push(`S${i} Peso`, `S${i} Reps`, `S${i} Nota`);
+    }
     const pesasSheet = [
-      ["Semana", "Día", "Ejercicio", "Objetivo", "S1 Peso", "S1 Reps", "S2 Peso", "S2 Reps", "S3 Peso", "S3 Reps", "S4 Peso", "S4 Reps", "RIR Obj", "RIR Real", "Tonelaje (kg)", "Observaciones"]
+      ["Modo", "Semana", "Fecha", "Día / Sesión", "Ejercicio", "Músculo Principal", "Descanso (s)", "Especial", "Objetivo", ...sHeaders, "RIR Obj", "RIR Real", "Tonelaje (kg)", "Observaciones"]
     ];
     data.pesasRows.forEach((r) => {
-      const row = [r.semana, r.dia, r.ejercicio, r.objetivo];
-      for (let i = 0; i < 4; i++) {
+      const row = [r.modo, r.semana, r.fecha, r.dia, r.ejercicio, r.musculo, r.descanso, r.especial, r.objetivo];
+      for (let i = 0; i < maxSeries; i++) {
         const s = r.series[i] || {};
-        row.push(s.peso ? Number(s.peso) : "", s.reps ? Number(s.reps) : "");
+        row.push(s.peso ? Number(s.peso) : "", s.reps ? Number(s.reps) : "", s.nota || "");
       }
       row.push(r.rirObj, r.rirReal, r.tonelaje, r.obs);
       pesasSheet.push(row);
@@ -2517,11 +2956,11 @@ window.XlsxWriter = (function () {
     });
 
     const resumenSheet = [
-      ["Bloque", plan.bloqueNombre],
-      ["Semana", data.sem.nombre],
-      ["Tonelaje Total (kg)", data.totalTonelaje],
+      ["Bloque", plan.bloqueNombre || "Personal"],
+      ["Fecha exportación", todayStr()],
+      ["Tonelaje Total Pesas (kg)", data.totalTonelaje],
       ["Sesiones Pesas", data.sesionesPesasCount],
-      ["Sesiones Cardio/Libres", data.cardioRows.length]
+      ["Sesiones Cardio / Libres", data.cardioRows.length]
     ];
 
     const blob = window.XlsxWriter.createWorkbookBlob([
@@ -2529,34 +2968,38 @@ window.XlsxWriter = (function () {
       { name: "Cardio y Libres", rows: cardioSheet },
       { name: "Resumen", rows: resumenSheet }
     ]);
-    downloadBlob(blob, `registro_entreno_${data.sem.id}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    downloadBlob(blob, `registro_entreno_${todayStr()}.xlsx`);
     showToast("Excel (.xlsx) exportado");
   });
 
   $("btnExportCsv").addEventListener("click", () => {
-    const data = buildWeekSummaryData();
+    const data = collectExportData();
     const sep = ";";
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = [
-      ["Tipo", "Fecha/Día", "Actividad/Ejercicio", "S1", "S2", "S3", "S4", "RIR/RPE", "Tonelaje/Duración", "FC Media", "Kcal", "Notas"].map(esc).join(sep)
+      ["Tipo", "Modo", "Fecha", "Día / Sesión", "Actividad / Ejercicio", "Músculo", "Descanso(s)", "S1", "S2", "S3", "S4+", "RIR/RPE", "Tonelaje/Duración", "FC Media", "Kcal", "Especial / Notas"].map(esc).join(sep)
     ];
     data.pesasRows.forEach((r) => {
-      const sCols = [0, 1, 2, 3].map((i) => {
-        const s = r.series[i];
-        return s && (s.peso || s.reps) ? `${s.peso || 0}x${s.reps || 0}` : "";
-      });
-      lines.push(["Pesas", r.dia, r.ejercicio, ...sCols, r.rirReal || r.rirObj, `${r.tonelaje} kg`, "", "", r.obs].map(esc).join(sep));
+      const fmtS = (s) => (s && (s.peso || s.reps || s.nota))
+        ? `${s.peso || 0}x${s.reps || 0}${s.nota ? " [" + s.nota + "]" : ""}`
+        : "";
+      const s1 = fmtS(r.series[0]);
+      const s2 = fmtS(r.series[1]);
+      const s3 = fmtS(r.series[2]);
+      const sRest = r.series.slice(3).map(fmtS).filter(Boolean).join(" | ");
+      const notesAll = [r.especial, r.obs].filter(Boolean).join(" · ");
+      lines.push(["Pesas", r.modo, r.fecha, r.dia, r.ejercicio, r.musculo, r.descanso, s1, s2, s3, sRest, r.rirReal || r.rirObj, `${r.tonelaje} kg`, "", "", notesAll].map(esc).join(sep));
     });
     data.cardioRows.forEach((c) => {
-      lines.push([c.origen, c.fecha, c.actividad, "", "", "", "", c.suenoRpe, `${c.duracion} min ${c.distancia}`.trim(), c.fc, c.kcal, c.notas].map(esc).join(sep));
+      lines.push(["Cardio/Libre", c.origen, c.fecha, c.origen, c.actividad, "", "", "", "", "", "", c.suenoRpe, `${c.duracion} min ${c.distancia}`.trim(), c.fc, c.kcal, c.notas].map(esc).join(sep));
     });
     const csvContent = "\uFEFF" + lines.join("\r\n");
-    downloadBlob(new Blob([csvContent], { type: "text/csv;charset=utf-8;" }), `registro_entreno_${data.sem.id}.csv`);
+    downloadBlob(new Blob([csvContent], { type: "text/csv;charset=utf-8;" }), `registro_entreno_${todayStr()}.csv`);
     showToast("CSV exportado");
   });
 
   $("btnCopyResumen").addEventListener("click", async () => {
-    const txt = buildChatSummaryText(buildWeekSummaryData());
+    const txt = buildChatSummaryText(collectExportData());
     try {
       await navigator.clipboard.writeText(txt);
       showToast("Resumen copiado al portapapeles");
@@ -2565,55 +3008,101 @@ window.XlsxWriter = (function () {
     }
   });
 
-  $("btnExportJson").addEventListener("click", () => {
-    const payload = { plan, state, exportedAt: new Date().toISOString() };
-    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), `backup_entreno_${new Date().toISOString().slice(0, 10)}.json`);
+  // Plantilla en blanco
+  function downloadTemplateJson() {
+    const blob = new Blob([JSON.stringify(window.PLANTILLA_BLANCO, null, 2)], { type: "application/json" });
+    downloadBlob(blob, "plantilla_plan_blanco.json");
+    showToast("Plantilla en blanco descargada");
+  }
+  $("btnDownloadTemplate").addEventListener("click", downloadTemplateJson);
+  $("btnDownloadTemplateEmpty").addEventListener("click", downloadTemplateJson);
+
+  // Compartir o descargar backup
+  $("btnShareBackup").addEventListener("click", async () => {
+    const filename = `backup_entreno_${todayStr()}.json`;
+    const jsonStr = JSON.stringify({ plan, state, exportedAt: new Date().toISOString() }, null, 2);
+    const blob = new Blob([jsonStr], { type: "application/json" });
+
+    if (navigator.share && navigator.canShare) {
+      try {
+        const file = new File([blob], filename, { type: "application/json" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: "Backup Entreno Híbrido", files: [file] });
+          showToast("Backup compartido");
+          return;
+        }
+      } catch (_) {}
+    }
+    downloadBlob(blob, filename);
+    showToast("Backup .json descargado");
   });
 
-  $("inputImportJson").addEventListener("change", (e) => {
-    const file = e.target.files[0];
+  // Importar Plan o Backup (soporta comentarios // y /* */)
+  function handleJsonImport(file) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const obj = JSON.parse(reader.result);
-        if (obj.semanas && obj.nutricion) {
+        const cleaned = stripJsonComments(String(reader.result || ""));
+        const obj = JSON.parse(cleaned);
+        if (Array.isArray(obj.semanas)) {
           plan = obj;
-          safeSet("entreno_custom_plan_v1", JSON.stringify(plan));
-          state.selectedSemana = plan.semanas[0].id;
-          state.selectedDia = plan.semanas[0].dias[0].id;
+          safeSet(PLAN_KEY, JSON.stringify(plan));
+          state.selectedSemana = plan.semanas[0]?.id || "";
+          state.selectedDia = plan.semanas[0]?.dias?.[0]?.id || "";
+          state.mode = "rutina";
           saveState();
           populateSelectors();
           renderEntrenoView();
-          showToast("Nuevo plan / mesociclo cargado");
+          showToast("Plan cargado correctamente");
         } else if (obj.state) {
-          state = obj.state;
+          if (obj.plan && Array.isArray(obj.plan.semanas)) {
+            plan = obj.plan;
+            safeSet(PLAN_KEY, JSON.stringify(plan));
+          }
+          state = { ...state, ...obj.state };
           saveState();
           populateSelectors();
           renderEntrenoView();
+          renderExportView();
           showToast("Backup restaurado");
+        } else {
+          showToast("El JSON no contiene 'semanas' ni 'state'");
         }
       } catch (_) {
-        showToast("Archivo JSON no válido");
+        showToast("Archivo JSON no válido (revisa comas o llaves)");
       }
     };
     reader.readAsText(file);
+  }
+
+  $("inputImportJson").addEventListener("change", (e) => {
+    handleJsonImport(e.target.files[0]);
+    e.target.value = "";
+  });
+  $("inputImportJsonEmpty").addEventListener("change", (e) => {
+    handleJsonImport(e.target.files[0]);
     e.target.value = "";
   });
 
   $("btnClearWeek").addEventListener("click", () => {
-    if (!confirm("¿Seguro que quieres borrar los registros de la semana actual en este dispositivo?")) return;
-    const semId = getCurrentSemana().id;
-    Object.keys(state.registros).forEach((k) => {
-      if (k.startsWith(`${semId}__`)) delete state.registros[k];
-    });
-    state.sesionesLibres = state.sesionesLibres.filter((l) => l.semana !== semId);
+    if (!confirm("¿Seguro que quieres borrar todos los registros de entrenamiento guardados en este dispositivo?")) return;
+    state.registros = {};
+    state.sesionesPesasLibres = [];
+    state.selectedLibreSessionId = "";
+    state.sesionesLibres = [];
     saveState();
     renderEntrenoView();
     renderExportView();
-    showToast("Registros de la semana limpiados");
+    showToast("Registros limpiados");
   });
 
+  // Solicitar almacenamiento persistente en Android
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(() => {});
+  }
+
+  // Instalación PWA
   let deferredInstallPrompt = null;
   const btnInstallApp = $("btnInstallApp");
   window.addEventListener("beforeinstallprompt", (e) => {
@@ -2635,7 +3124,7 @@ window.XlsxWriter = (function () {
     showToast("App instalada en el dispositivo");
   });
 
-  // Registro Service Worker (solo funciona en http/https local, no en file://)
+  // Registro Service Worker
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
@@ -2644,7 +3133,6 @@ window.XlsxWriter = (function () {
   populateSelectors();
   renderEntrenoView();
 })();
-
-</script>
+  </script>
 </body>
 </html>
