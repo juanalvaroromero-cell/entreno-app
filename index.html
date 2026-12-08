@@ -1034,6 +1034,7 @@ input:focus, select:focus, textarea:focus {
                 <input type="file" id="inputImportJsonEmpty" accept=".json,.txt" hidden />
               </label>
               <button type="button" class="btn-secondary btn-block" id="btnDownloadTemplateEmpty">📄 Descargar plantilla JSON en blanco</button>
+              <button type="button" class="btn-secondary btn-block" id="btnShowAiPromptEmpty">🤖 Instrucciones para crear JSON con IA</button>
               <button type="button" class="btn-ghost btn-block" id="btnGoLibreFromEmpty">✏️ Empezar en Modo Libre</button>
             </div>
           </div>
@@ -1305,6 +1306,7 @@ input:focus, select:focus, textarea:focus {
               <input type="file" id="inputImportJson" accept=".json,.txt" hidden />
             </label>
             <button type="button" class="btn-secondary btn-block" id="btnDownloadTemplate">📄 Descargar plantilla JSON en blanco</button>
+            <button type="button" class="btn-secondary btn-block" id="btnShowAiPrompt">🤖 Instrucciones para crear JSON con IA</button>
             <button type="button" class="btn-ghost btn-block" id="btnShareBackup">📤 Compartir / Guardar Backup (.json)</button>
             <button type="button" class="btn-danger btn-block" id="btnClearWeek">🗑 Limpiar registros actuales del móvil</button>
           </div>
@@ -1365,6 +1367,21 @@ input:focus, select:focus, textarea:focus {
           </label>
           <button type="button" class="btn-ghost btn-sm hidden" id="btnRemoveCustomMedia">Quitar archivo propio</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Instrucciones para crear JSON con IA -->
+  <div class="modal-backdrop hidden" id="aiPromptModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Instrucciones para crear JSON con IA</h2>
+        <button type="button" class="btn-close" id="btnCloseAiModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">Copia este texto y pégalo junto con la plantilla en blanco al pedir tu rutina a cualquier agente de IA.</p>
+        <pre id="aiPromptText" class="preview-box" style="max-height:52dvh;"></pre>
+        <button type="button" class="btn-primary btn-block" id="btnCopyAiPrompt" style="margin-top:10px;">📋 Copiar instrucciones</button>
       </div>
     </div>
   </div>
@@ -3344,6 +3361,59 @@ window.XlsxWriter = (function () {
   }
   $("btnDownloadTemplate").addEventListener("click", downloadTemplateJson);
   $("btnDownloadTemplateEmpty").addEventListener("click", downloadTemplateJson);
+
+  // Modal Instrucciones para crear JSON con IA
+  const AI_JSON_PROMPT = [
+    "IMPORTANTE — REQUISITOS DE FORMATO Y GUÍA VISUAL PARA EL JSON:",
+    "Genera un archivo JSON válido respetando exactamente la estructura de plantilla_plan_blanco.json (schemaVersion: 2). Para cada ejercicio de cada día incluye obligatoriamente:",
+    "1. musculoPrincipal, patronVisual (solo valores válidos de la plantilla), descanso (en segundos: 30, 60, 90, 120, 150, 180, 210 o 240), especial (si aplica drop-set, superserie, rest-pause, etc.; si no, \"\"), alternativas (array) y claves (2-3 consejos técnicos).",
+    "2. nombreEn: nombre estándar del ejercicio en inglés (ej. \"Seated Cable Row\", \"Machine Chest Press\").",
+    "3. mediaImages (animación paso a paso tipo GIF): busca el ID exacto del ejercicio en el catálogo público https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json y añade sus 2 imágenes oficiales:",
+    "   - https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<ID_EXACTO>/0.jpg",
+    "   - https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<ID_EXACTO>/1.jpg",
+    "4. videoUrl (vídeo corto): busca si el ejercicio tiene vídeo .mp4 en la API pública de Wger (https://wger.de/api/v2/video/?limit=200 cruzado con https://wger.de/api/v2/exerciseinfo/?limit=200). Si no existe en Wger, puedes poner una URL real verificada de YouTube / YouTube Shorts del ejercicio (o dejar \"\").",
+    "5. musclewikiUrl: usa el formato https://musclewiki.com/?search=<nombreEn codificado en URL> (no uses URLs directas de vídeo de MuscleWiki porque bloquean hotlinking con 403).",
+    "6. gifUrl: déjalo en \"\" salvo que tengas una URL directa verificada a un .gif/.webp sin bloqueo CORS.",
+    "",
+    "REGLA CRÍTICA ANTI-ENLACES ROTOS:",
+    "- NO inventes IDs de free-exercise-db, UUIDs de Wger ni URLs de YouTube de memoria.",
+    "- Si tienes acceso a internet/herramientas, comprueba con peticiones HEAD/GET que cada imagen en mediaImages y cada videoUrl devuelve HTTP 200.",
+    "- Si NO puedes verificar una URL, deja mediaImages: [] o videoUrl: \"\" (nunca pongas URLs inventadas) y rellena siempre nombreEn, patronVisual y musclewikiUrl para que la app muestre el esquema offline y los botones de búsqueda sin errores."
+  ].join("\n");
+
+  $("aiPromptText").textContent = AI_JSON_PROMPT;
+
+  function openAiPromptModal() {
+    $("aiPromptModal").classList.remove("hidden");
+  }
+  function closeAiPromptModal() {
+    $("aiPromptModal").classList.add("hidden");
+  }
+
+  $("btnShowAiPrompt").addEventListener("click", openAiPromptModal);
+  $("btnShowAiPromptEmpty").addEventListener("click", openAiPromptModal);
+  $("btnCloseAiModal").addEventListener("click", closeAiPromptModal);
+  $("aiPromptModal").addEventListener("click", (e) => {
+    if (e.target === $("aiPromptModal")) closeAiPromptModal();
+  });
+
+  $("btnCopyAiPrompt").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(AI_JSON_PROMPT);
+      showToast("Instrucciones copiadas al portapapeles");
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = AI_JSON_PROMPT;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (__) {}
+      ta.remove();
+      showToast(ok ? "Instrucciones copiadas al portapapeles" : "Selecciona y copia el texto del recuadro");
+    }
+  });
 
   // Compartir o descargar backup
   $("btnShareBackup").addEventListener("click", async () => {
