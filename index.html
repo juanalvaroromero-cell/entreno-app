@@ -836,10 +836,78 @@ input:focus, select:focus, textarea:focus {
   min-height: 185px;
 }
 
-.visual-stage svg, .visual-stage img, .visual-stage video {
+.visual-stage svg, .visual-stage img, .visual-stage video, .visual-stage iframe {
   max-width: 100%;
-  max-height: 240px;
+  max-height: 260px;
   border-radius: 8px;
+  object-fit: contain;
+}
+
+.media-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.media-tab-btn {
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.media-tab-btn.active {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.media-tab-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.anim-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.modal-external-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.btn-ext-link {
+  flex: 1 1 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.media-fallback-note {
+  font-size: 11.5px;
+  color: var(--warning);
+  text-align: center;
+  margin-top: 6px;
 }
 
 .modal-meta {
@@ -1271,7 +1339,17 @@ input:focus, select:focus, textarea:focus {
         <button type="button" class="btn-close" id="btnCloseModal">✕</button>
       </div>
       <div class="modal-body">
+        <div class="media-tabs" id="modalMediaTabs">
+          <button type="button" class="media-tab-btn active" data-mtab="anim">🎞 Animación</button>
+          <button type="button" class="media-tab-btn" data-mtab="video">🎬 Vídeo corto</button>
+          <button type="button" class="media-tab-btn" data-mtab="svg">📐 Offline</button>
+        </div>
         <div class="visual-stage" id="modalVisual"></div>
+        <div class="anim-controls hidden" id="modalAnimControls">
+          <button type="button" class="btn-chip btn-sm" id="btnAnimPlayPause">⏸ Pausar</button>
+          <button type="button" class="btn-chip btn-sm" id="btnAnimStep">🔄 Cambiar fase (1/2)</button>
+        </div>
+        <div class="modal-external-links" id="modalExternalLinks"></div>
         <div class="modal-meta" id="modalMeta"></div>
         <div class="modal-cues">
           <h4>Claves técnicas</h4>
@@ -1307,7 +1385,7 @@ window.PLANTILLA_BLANCO = {
   _guia_uso: {
     descripcion: "Plantilla en blanco para crear tu propio plan y cargarlo en la app (Importar Plan .json).",
     como_editar: "Rellena 'bloqueNombre', 'nutricion' y 'semanas'. Puedes dejar las claves '_' o escribir comentarios // y /* ... */.",
-    campos_ejercicio: "id, nombre, musculoPrincipal, patronVisual, series, repsObj, rirObj, descanso (segundos), especial, alternativas, prev, nota, claves"
+    campos_ejercicio: "id, nombre, nombreEn (opcional), musculoPrincipal, patronVisual, series, repsObj, rirObj, descanso (segundos), especial, alternativas, prev, nota, claves, gifUrl, mediaImages, videoUrl, musclewikiUrl"
   },
   schemaVersion: 2,
   bloqueNombre: "Mi Bloque 1",
@@ -1334,6 +1412,7 @@ window.PLANTILLA_BLANCO = {
             {
               id: "ejemplo_empuje",
               nombre: "Press pecho en máquina",
+              nombreEn: "Machine Chest Press",
               musculoPrincipal: "Pectoral",
               patronVisual: "empuje_horiz",
               series: 4,
@@ -1344,7 +1423,14 @@ window.PLANTILLA_BLANCO = {
               alternativas: ["Floor press con mancuernas"],
               prev: "Referencia previa: 50 kg x 10",
               nota: "Codos a ~45° del tronco.",
-              claves: ["Escápulas firmes en el respaldo.", "Controla la bajada 2 s."]
+              claves: ["Escápulas firmes en el respaldo.", "Controla la bajada 2 s."],
+              gifUrl: "",
+              mediaImages: [
+                "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Chest_Press/0.jpg",
+                "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Chest_Press/1.jpg"
+              ],
+              videoUrl: "https://wger.de/media/exercise-video/379/8de493cd-9bed-4791-8260-1a11485452a0.mp4",
+              musclewikiUrl: "https://musclewiki.com/?search=Machine%20Chest%20Press"
             }
           ]
         }
@@ -2290,7 +2376,10 @@ window.XlsxWriter = (function () {
               <span class="tag tag-ton" id="mton-${exIdx}">${ton} kg</span>
             </div>
           </div>
-          <button type="button" class="btn-danger btn-sm" data-del-mex="${exIdx}" title="Quitar ejercicio">🗑</button>
+          <div class="inline-actions" style="gap:6px;flex-wrap:nowrap;">
+            <button type="button" class="btn-visual" data-mvisual="${exIdx}">👁 Guía</button>
+            <button type="button" class="btn-danger btn-sm" data-del-mex="${exIdx}" title="Quitar ejercicio">🗑</button>
+          </div>
         </div>
         <div class="manual-ex-grid">
           <div class="field-group">
@@ -2418,6 +2507,22 @@ window.XlsxWriter = (function () {
 
   $("manualExercisesContainer").addEventListener("click", (e) => {
     const ses = ensureActiveLibreSession();
+
+    const visEx = e.target.closest("[data-mvisual]");
+    if (visEx) {
+      const ex = ses.ejercicios[Number(visEx.dataset.mvisual)];
+      if (ex) {
+        openExerciseModal({
+          id: ex.id,
+          nombre: ex.nombre || "Ejercicio libre",
+          musculoPrincipal: ex.musculoPrincipal || "General",
+          descanso: Number(ex.descanso) || 90,
+          patronVisual: "empuje_horiz",
+          claves: ["Registra cargas, reps y sensaciones respetando el descanso elegido."]
+        });
+      }
+      return;
+    }
 
     const delEx = e.target.closest("[data-del-mex]");
     if (delEx) {
@@ -2578,21 +2683,159 @@ window.XlsxWriter = (function () {
     b.addEventListener("click", () => startTimer(Number(b.dataset.sec)));
   });
 
-  // Modal Guía Visual
+  // Modal Guía Visual Multimedia (Animación/GIF + Vídeo corto + Offline SVG + MuscleWiki/YouTube)
+  let modalAnimTimer = null;
+  let modalAnimIndex = 0;
+  let modalAnimPaused = false;
+  let activeMediaTab = "anim";
+
+  function isSafeHttpUrl(url) {
+    if (typeof url !== "string") return false;
+    const trimmed = url.trim();
+    return /^https?:\/\//i.test(trimmed);
+  }
+
+  function parseYouTubeId(url) {
+    if (!isSafeHttpUrl(url)) return null;
+    try {
+      const u = new URL(url.trim());
+      const host = u.hostname.replace(/^www\./, "").toLowerCase();
+      let id = "";
+      if (host === "youtu.be") {
+        id = u.pathname.split("/").filter(Boolean)[0] || "";
+      } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+        if (u.pathname === "/watch") id = u.searchParams.get("v") || "";
+        else if (u.pathname.startsWith("/shorts/")) id = u.pathname.split("/")[2] || "";
+        else if (u.pathname.startsWith("/embed/")) id = u.pathname.split("/")[2] || "";
+      }
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function stopModalMedia() {
+    if (modalAnimTimer) {
+      clearInterval(modalAnimTimer);
+      modalAnimTimer = null;
+    }
+    const stage = $("modalVisual");
+    if (stage) {
+      stage.querySelectorAll("video").forEach((v) => {
+        try { v.pause(); } catch (_) {}
+      });
+    }
+    $("modalAnimControls").classList.add("hidden");
+  }
+
+  function closeExerciseModal() {
+    stopModalMedia();
+    $("exerciseModal").classList.add("hidden");
+  }
+
   function openExerciseModal(ex) {
     activeModalExObj = ex;
     const vis = window.EJERCICIOS_VISUAL.obtener(ex);
-    $("modalTitle").textContent = ex.nombre;
+    $("modalTitle").textContent = ex.nombre || "Ejercicio";
     $("modalMeta").innerHTML = `<span class="tag tag-muscle">${escHtml(vis.musculo)}</span><span class="tag">⏱ ${Number(ex.descanso) || 90}s</span>`;
     $("modalCuesList").innerHTML = vis.claves.map((c) => `<li>${escHtml(c)}</li>`).join("");
-    renderModalMedia(ex.id, vis.svg);
+
+    // Enlaces externos directos (MuscleWiki y YouTube Shorts)
+    const searchTerm = (ex.nombreEn || ex.nombre || "").trim();
+    const mwUrl = isSafeHttpUrl(ex.musclewikiUrl)
+      ? ex.musclewikiUrl.trim()
+      : `https://musclewiki.com/?search=${encodeURIComponent(searchTerm)}`;
+    const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchTerm + " exercise short form")}`;
+    $("modalExternalLinks").innerHTML = `
+      <a class="btn-ext-link" href="${escHtml(mwUrl)}" target="_blank" rel="noopener noreferrer">💪 MuscleWiki</a>
+      <a class="btn-ext-link" href="${escHtml(ytSearchUrl)}" target="_blank" rel="noopener noreferrer">▶ YouTube Short</a>
+    `;
+
+    // Estado de pestañas disponibles
+    const hasVideo = isSafeHttpUrl(ex.videoUrl);
+    const btnVideo = document.querySelector('[data-mtab="video"]');
+    if (btnVideo) {
+      btnVideo.disabled = !hasVideo;
+      btnVideo.title = hasVideo ? "Ver vídeo corto" : "Sin vídeo directo para este ejercicio (usa YouTube / MuscleWiki)";
+    }
+
+    const hasLocal = Boolean(customMedia[ex.id]?.dataUrl);
+    const hasAnim = hasLocal || isSafeHttpUrl(ex.gifUrl) || (Array.isArray(ex.mediaImages) && ex.mediaImages.filter(isSafeHttpUrl).length >= 2);
+    const initialTab = hasAnim ? "anim" : (hasVideo ? "video" : "svg");
+
+    renderModalTab(initialTab);
     $("exerciseModal").classList.remove("hidden");
   }
 
-  function renderModalMedia(exId, fallbackSvg) {
-    const custom = customMedia[exId];
+  function showSvgFallback(noteText) {
+    stopModalMedia();
+    const vis = window.EJERCICIOS_VISUAL.obtener(activeModalExObj);
+    const stage = $("modalVisual");
+    stage.innerHTML = vis.svg;
+    if (noteText) {
+      const p = document.createElement("div");
+      p.className = "media-fallback-note";
+      p.textContent = noteText;
+      const wrap = document.createElement("div");
+      wrap.style.textAlign = "center";
+      wrap.innerHTML = vis.svg;
+      wrap.appendChild(p);
+      stage.innerHTML = "";
+      stage.appendChild(wrap);
+    }
+  }
+
+  function renderModalTab(tabName) {
+    if (!activeModalExObj) return;
+    stopModalMedia();
+    activeMediaTab = tabName;
+
+    document.querySelectorAll("#modalMediaTabs .media-tab-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.mtab === tabName);
+    });
+
+    const ex = activeModalExObj;
+    const vis = window.EJERCICIOS_VISUAL.obtener(ex);
     const stage = $("modalVisual");
     stage.innerHTML = "";
+
+    const custom = customMedia[ex.id];
+    $("btnRemoveCustomMedia").classList.toggle("hidden", !(custom && custom.dataUrl));
+
+    if (tabName === "svg") {
+      stage.innerHTML = vis.svg;
+      return;
+    }
+
+    if (tabName === "video") {
+      if (!isSafeHttpUrl(ex.videoUrl)) {
+        showSvgFallback("Sin vídeo directo configurado para este ejercicio.");
+        return;
+      }
+      const ytId = parseYouTubeId(ex.videoUrl);
+      if (ytId) {
+        const ifr = document.createElement("iframe");
+        ifr.src = `https://www.youtube-nocookie.com/embed/${ytId}`;
+        ifr.allowFullscreen = true;
+        ifr.loading = "lazy";
+        ifr.style.cssText = "width:100%;height:230px;border:0;border-radius:8px;";
+        stage.appendChild(ifr);
+      } else {
+        const vid = document.createElement("video");
+        vid.src = ex.videoUrl.trim();
+        vid.controls = true;
+        vid.loop = true;
+        vid.autoplay = true;
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.preload = "metadata";
+        vid.onerror = () => showSvgFallback("Sin conexión para cargar el vídeo (mostrando esquema offline).");
+        stage.appendChild(vid);
+      }
+      return;
+    }
+
+    // Tab "anim"
     if (custom && custom.dataUrl) {
       const el = document.createElement(custom.type.startsWith("video/") ? "video" : "img");
       el.src = custom.dataUrl;
@@ -2602,16 +2845,87 @@ window.XlsxWriter = (function () {
         el.alt = "Demostración ejercicio";
       }
       stage.appendChild(el);
-      $("btnRemoveCustomMedia").classList.remove("hidden");
-    } else {
-      stage.innerHTML = fallbackSvg;
-      $("btnRemoveCustomMedia").classList.add("hidden");
+      return;
     }
+
+    if (isSafeHttpUrl(ex.gifUrl)) {
+      const img = document.createElement("img");
+      img.src = ex.gifUrl.trim();
+      img.alt = ex.nombre || "GIF ejercicio";
+      img.loading = "eager";
+      img.onerror = () => {
+        const imgs = Array.isArray(ex.mediaImages) ? ex.mediaImages.filter(isSafeHttpUrl) : [];
+        if (imgs.length >= 2) startImageSequence(imgs);
+        else showSvgFallback("Sin conexión o GIF no disponible (mostrando esquema offline).");
+      };
+      stage.appendChild(img);
+      return;
+    }
+
+    const imgs = Array.isArray(ex.mediaImages) ? ex.mediaImages.filter(isSafeHttpUrl) : [];
+    if (imgs.length >= 2) {
+      startImageSequence(imgs);
+      return;
+    }
+
+    stage.innerHTML = vis.svg;
   }
 
-  $("btnCloseModal").addEventListener("click", () => $("exerciseModal").classList.add("hidden"));
+  function startImageSequence(imgs) {
+    const stage = $("modalVisual");
+    stage.innerHTML = "";
+    modalAnimIndex = 0;
+    modalAnimPaused = false;
+
+    // Precarga de fases
+    imgs.forEach((u) => { const pre = new Image(); pre.src = u; });
+
+    const img = document.createElement("img");
+    img.src = imgs[0];
+    img.alt = activeModalExObj?.nombre || "Demostración ejercicio";
+    img.onerror = () => showSvgFallback("Sin conexión para cargar fotos (mostrando esquema offline).");
+    stage.appendChild(img);
+
+    const updateControlsText = () => {
+      $("btnAnimPlayPause").textContent = modalAnimPaused ? "▶ Reanudar" : "⏸ Pausar";
+      $("btnAnimStep").textContent = `🔄 Cambiar fase (${modalAnimIndex + 1}/${imgs.length})`;
+    };
+
+    $("modalAnimControls").classList.remove("hidden");
+    updateControlsText();
+
+    const startLoop = () => {
+      if (modalAnimTimer) clearInterval(modalAnimTimer);
+      modalAnimTimer = setInterval(() => {
+        if (modalAnimPaused) return;
+        modalAnimIndex = (modalAnimIndex + 1) % imgs.length;
+        img.src = imgs[modalAnimIndex];
+        updateControlsText();
+      }, 900);
+    };
+    startLoop();
+
+    $("btnAnimPlayPause").onclick = () => {
+      modalAnimPaused = !modalAnimPaused;
+      updateControlsText();
+    };
+    $("btnAnimStep").onclick = () => {
+      modalAnimPaused = true;
+      modalAnimIndex = (modalAnimIndex + 1) % imgs.length;
+      img.src = imgs[modalAnimIndex];
+      updateControlsText();
+    };
+  }
+
+  $("modalMediaTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".media-tab-btn");
+    if (!btn || btn.disabled) return;
+    renderModalTab(btn.dataset.mtab);
+  });
+
+  $("btnCloseModal").addEventListener("click", closeExerciseModal);
   $("exerciseModal").addEventListener("click", (e) => {
-    if (e.target === $("exerciseModal")) $("exerciseModal").classList.add("hidden");
+    if (e.target === $("exerciseModal")) closeExerciseModal();
   });
 
   $("inputCustomMedia").addEventListener("change", (e) => {
@@ -2621,8 +2935,7 @@ window.XlsxWriter = (function () {
     reader.onload = () => {
       customMedia[activeModalExObj.id] = { type: file.type, dataUrl: reader.result };
       saveCustomMedia();
-      const vis = window.EJERCICIOS_VISUAL.obtener(activeModalExObj);
-      renderModalMedia(activeModalExObj.id, vis.svg);
+      renderModalTab("anim");
       showToast("Archivo visual adjuntado en el móvil");
     };
     reader.readAsDataURL(file);
@@ -2633,8 +2946,7 @@ window.XlsxWriter = (function () {
     if (!activeModalExObj) return;
     delete customMedia[activeModalExObj.id];
     saveCustomMedia();
-    const vis = window.EJERCICIOS_VISUAL.obtener(activeModalExObj);
-    renderModalMedia(activeModalExObj.id, vis.svg);
+    renderModalTab(activeMediaTab);
   });
 
   // Actividades Libres (con edición)
